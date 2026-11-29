@@ -1,8 +1,5 @@
 {
-  "generatedAt": "2026-11-28",
-  "degraded": [
-    "LoMa-R citations: 2026-11-27 snapshot"
-  ],
+  "generatedAt": "2026-11-29",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
@@ -10,7 +7,7 @@
   "totals": {
     "citations": 146,
     "hIndex": 5,
-    "stars": 1591,
+    "stars": 1594,
     "papers": 8
   },
   "milestones": [
@@ -164,8 +161,7 @@
         "2026-07": 1,
         "2026-06": 1,
         "2026-04": 2
-      },
-      "stale": true
+      }
     },
     {
       "key": "flopping",
@@ -199,8 +195,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 510,
-      "reportedStars": 510,
+      "stars": 512,
+      "reportedStars": 512,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -210,7 +206,7 @@
         "2026-08": 27,
         "2026-09": 57,
         "2026-10": 29,
-        "2026-11": 35
+        "2026-11": 37
       }
     },
     {
@@ -219,8 +215,8 @@
       "repo": "Parskatt/RoMaV2",
       "url": "https://github.com/Parskatt/RoMaV2",
       "created": "2025-11",
-      "stars": 787,
-      "reportedStars": 787,
+      "stars": 788,
+      "reportedStars": 788,
       "monthly": {
         "2025-11": 309,
         "2025-12": 62,
@@ -234,7 +230,7 @@
         "2026-08": 38,
         "2026-09": 43,
         "2026-10": 30,
-        "2026-11": 28
+        "2026-11": 29
       }
     },
     {
