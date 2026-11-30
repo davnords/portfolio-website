@@ -31,19 +31,20 @@ const ARXIV_ID = "2611.36151"
 const CODE_URL = "https://github.com/davnords/vggt-mu"
 
 const authors = [
-  { name: "Ludvig Dillén", aff: "1", url: "https://ludvigdillen.github.io/", equal: true },
-  { name: "David Nordström", aff: "2", url: "https://www.davnords.com/", equal: true },
-  { name: "Xinyue Zhang", aff: "3", url: "https://scholar.google.com/citations?user=WvixLxcAAAAJ&hl=en" },
-  { name: "Yaroslava Lochman", aff: "2", url: "https://ylochman.github.io/" },
-  { name: "Janne Heikkilä", aff: "3", url: "https://www.oulu.fi/en/researchers/janne-heikkila" },
-  { name: "Fredrik Kahl", aff: "2", url: "https://fredkahl.github.io/" },
+  { name: "Ludvig Dillén", aff: "1,2", url: "https://ludvigdillen.github.io/", equal: true },
+  { name: "David Nordström", aff: "3", url: "https://www.davnords.com/", equal: true },
+  { name: "Xinyue Zhang", aff: "4", url: "https://scholar.google.com/citations?user=WvixLxcAAAAJ&hl=en" },
+  { name: "Yaroslava Lochman", aff: "3", url: "https://ylochman.github.io/" },
+  { name: "Janne Heikkilä", aff: "4", url: "https://www.oulu.fi/en/researchers/janne-heikkila" },
+  { name: "Fredrik Kahl", aff: "3", url: "https://fredkahl.github.io/" },
   { name: "Viktor Larsson", aff: "1", url: "https://vlarsson.github.io/" },
 ]
 
 const affiliations = [
   { id: "1", name: "Lund University" },
-  { id: "2", name: "Chalmers University of Technology" },
-  { id: "3", name: "University of Oulu" },
+  { id: "2", name: "KTH Royal Institute of Technology" },
+  { id: "3", name: "Chalmers University of Technology" },
+  { id: "4", name: "University of Oulu" },
 ]
 
 const heroStats = [
