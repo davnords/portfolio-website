@@ -95,7 +95,7 @@ const TASKS: Task[] = [
       { value: '16 ms', label: 'latency per frame' },
       { value: '0.6 GiB', label: 'VRAM, 8× below DROID-SLAM' },
     ],
-    columns: ['Method', 'Succ. ↑', 'FPS ↑', 'Lat. ms ↓', 'VRAM ↓', 'ATE m ↓'],
+    columns: ['Method', 'Succ. ↑', 'FPS ↑', 'Lat. ms ↓', 'VRAM GiB ↓', 'ATE m ↓'],
     better: ['max', 'max', 'min', 'min', 'min'],
     blocks: [
       {

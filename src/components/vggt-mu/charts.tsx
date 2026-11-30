@@ -280,7 +280,7 @@ export function EfficiencyScatter() {
       <p className="mt-2 h-4 font-mono text-[11px] text-muted-foreground">
         {focus
           ? `${focus.name} · ${focus.params}M params · ${focus.mem} GiB · ${focus.time} s · AUC@30° ${focus.auc}`
-          : 'Hover a model. Average AUC@30° over RE10K, ScanNet++ and MegaDepth.'}
+          : 'Hover a model. Average AUC@30° over RE10K, ScanNet++, and MegaDepth.'}
       </p>
     </div>
   )
