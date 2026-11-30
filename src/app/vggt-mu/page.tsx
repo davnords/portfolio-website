@@ -327,7 +327,12 @@ export default function VggtMuPage() {
             height={477}
             plate
             label="Figure 1."
-            caption="Two unordered 7-Scenes sequences plus three distractors. Thresholding the predicted edge confidence ĉᵢⱼ separates the scenes and leaves the distractors out."
+            caption={
+              <>
+                Two unordered 7-Scenes sequences plus three distractors. Thresholding the predicted edge confidence ĉ<sub>ij</sub>{" "}
+                separates the scenes and leaves the distractors out.
+              </>
+            }
           />
           <div className="mt-12">
             <h3 className="mb-2 text-lg font-semibold">Accuracy when the input is messy</h3>
@@ -379,7 +384,7 @@ export default function VggtMuPage() {
             <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
               <p>
                 For each pair, the head outputs the 21 entries of a Cholesky factor L, so the information matrix{" "}
-                <span className="font-mono text-foreground">Λ = LLᵀ</span> is positive definite by construction. It is
+                <span className="font-mono text-foreground">Λ = LL<sup>T</sup></span> is positive definite by construction. It is
                 trained with a Gaussian negative log-likelihood on the SE(3) residual of close edges.
               </p>
               <p>
