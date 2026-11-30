@@ -13,24 +13,10 @@ type Scene = { name: string; frames: number; mu: Run; pi3: Run; omega: Run }
 
 const SCENES: Scene[] = [
   {
-    name: 'Shop Facade',
-    frames: 231,
-    mu: { time: 0.3, mem: 2, pos: 0.3, rot: 2.3 },
-    pi3: { time: 26, mem: 15, pos: 0.4, rot: 2.2 },
-    omega: { time: 15, mem: 22, pos: 0.3, rot: 1.9 },
-  },
-  {
-    name: 'Old Hospital',
-    frames: 895,
-    mu: { time: 2, mem: 8, pos: 0.5, rot: 0.7 },
-    pi3: { time: 370, mem: 49, pos: 0.6, rot: 0.7 },
-    omega: { time: 198, mem: 72, pos: 0.4, rot: 0.7 },
-  },
-  {
-    name: "King's College",
-    frames: 1220,
-    mu: { time: 3, mem: 9, pos: 0.9, rot: 0.5 },
-    pi3: { time: 12 * 60, mem: 65, pos: 0.6, rot: 0.7 },
+    name: 'Great Court',
+    frames: 1500,
+    mu: { time: 4, mem: 9, pos: 0.9, rot: 0.8 },
+    pi3: { time: 18 * 60, mem: 79, pos: 1.8, rot: 2.2 },
     omega: 'oom',
   },
   {
@@ -41,11 +27,25 @@ const SCENES: Scene[] = [
     omega: 'oom',
   },
   {
-    name: 'Great Court',
-    frames: 1500,
-    mu: { time: 4, mem: 9, pos: 0.9, rot: 0.8 },
-    pi3: { time: 18 * 60, mem: 79, pos: 1.8, rot: 2.2 },
+    name: "King's College",
+    frames: 1220,
+    mu: { time: 3, mem: 9, pos: 0.9, rot: 0.5 },
+    pi3: { time: 12 * 60, mem: 65, pos: 0.6, rot: 0.7 },
     omega: 'oom',
+  },
+  {
+    name: 'Old Hospital',
+    frames: 895,
+    mu: { time: 2, mem: 8, pos: 0.5, rot: 0.7 },
+    pi3: { time: 370, mem: 49, pos: 0.6, rot: 0.7 },
+    omega: { time: 198, mem: 72, pos: 0.4, rot: 0.7 },
+  },
+  {
+    name: 'Shop Facade',
+    frames: 231,
+    mu: { time: 0.3, mem: 2, pos: 0.3, rot: 2.3 },
+    pi3: { time: 26, mem: 15, pos: 0.4, rot: 2.2 },
+    omega: { time: 15, mem: 22, pos: 0.3, rot: 1.9 },
   },
 ]
 
@@ -68,7 +68,7 @@ function duration(s: number) {
 }
 
 export function Race() {
-  const [sceneIdx, setSceneIdx] = useState(4)
+  const [sceneIdx, setSceneIdx] = useState(0)
   const [elapsed, setElapsed] = useState(0)
   const [skipped, setSkipped] = useState(false)
   const [runId, setRunId] = useState(0)

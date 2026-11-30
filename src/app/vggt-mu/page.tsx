@@ -27,7 +27,6 @@ export const metadata = {
   },
 }
 
-// Fill this in when it exists; empty renders the Paper button as "soon".
 const ARXIV_ID = "2611.36151"
 const CODE_URL = "https://github.com/davnords/vggt-mu"
 
@@ -282,7 +281,7 @@ export default function VggtMuPage() {
           <SectionHeading
             eyebrow="Downstream"
             title="Quantitative results"
-            lead="Condition on known poses or intrinsics when you have them. The same weights slot into localization, SfM and odometry."
+            lead="Condition on known poses or intrinsics when you have them. The same weights slot into localization, SfM, and odometry."
           />
           <Downstream />
         </section>
@@ -302,7 +301,7 @@ export default function VggtMuPage() {
           <div className="mt-12">
             <h3 className="mb-2 text-lg font-semibold">Comparing to VGGT inference speedups</h3>
             <p className="mb-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Compared with VGGT-Ω and the efficient VGGT variants, which merge tokens to go faster. VGGT-μ stays
+              Compared with VGGT-Ω and the efficient VGGT variants, which merge tokens to go faster, VGGT-μ stays
               accurate as sequences grow and is 20× faster than the fastest of them at 1,000 frames. Token merging is
               orthogonal: applied to VGGT-μ (dashed) it halves the time again.
             </p>
@@ -347,8 +346,8 @@ export default function VggtMuPage() {
         <section className="border-t border-border py-16 sm:py-20">
           <SectionHeading
             eyebrow="Method"
-            title="TLDR; A micro VGGT-Ω that only predicts poses"
-            lead="Images, possibly from several unrelated scenes, pass through a DINOv3 encoder and one shared block of frame and global attention, repeated K times. Every pair of camera tokens is decoded into a relative pose, a confidence and an information matrix; pose averaging produces metric trajectories. Known poses and intrinsics can be fed in when you have them."
+            title="TL;DR: A micro VGGT-Ω that only predicts poses"
+            lead="Images, possibly from several unrelated scenes, pass through a DINOv3 encoder and one shared block of frame and global attention, repeated K times. Every pair of camera tokens is decoded into a relative pose, a confidence, and an information matrix; pose averaging produces metric trajectories. Known poses and intrinsics can be fed in when you have them."
           />
           <Figure
             src="/projects/vggt-mu/method.png"
@@ -357,7 +356,7 @@ export default function VggtMuPage() {
             height={622}
             plate
             label="Figure 2."
-            caption="Pairs of learnable camera tokens go into an MLP that predicts pairwise confidences, information matrices and poses. Feature distillation from VGGT-Ω stabilises training; anisotropic pose averaging yields absolute poses."
+            caption="Pairs of learnable camera tokens go into an MLP that predicts pairwise confidences, information matrices, and poses. Feature distillation from VGGT-Ω stabilises training; anisotropic pose averaging yields absolute poses."
           />
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
