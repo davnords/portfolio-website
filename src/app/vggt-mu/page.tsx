@@ -28,7 +28,7 @@ export const metadata = {
 }
 
 // Fill this in when it exists; empty renders the Paper button as "soon".
-const ARXIV_ID = ""
+const ARXIV_ID = "2611.36151"
 const CODE_URL = "https://github.com/davnords/vggt-mu"
 
 const authors = [
