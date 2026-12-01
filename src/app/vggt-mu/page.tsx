@@ -272,7 +272,7 @@ export default function VggtMuPage() {
           <SectionHeading
             eyebrow="Explore"
             title="Visualizing the predictions"
-            lead="Every camera VGGT-μ predicted for five Cambridge Landmarks scenes, each from one forward pass and drawn with its own image. Scrub through the sequence, colour by error or by the predicted uncertainty, and click a camera to see its frame. The mixed-scene and localization results are here too."
+            lead="Every camera VGGT-μ predicted for five Cambridge Landmarks scenes, each from one forward pass and drawn with its own image. Scrub through the sequence, colour by error or by the predicted uncertainty, and click a camera to see its frame. The mixed-scene and localization results are here too, and odometry against three SLAM baselines, replayed at the speed each ran."
           />
           <LazyPoseViewer />
         </section>
