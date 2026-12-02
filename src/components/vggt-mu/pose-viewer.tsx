@@ -7,6 +7,7 @@ import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon, RotateCcwIcon }
 import { cn } from '@/lib/utils'
 import { inferno } from './palette'
 import { Segmented } from './charts'
+import { OdometryScene } from './odometry-viewer'
 
 /*
  * Interactive viewer for the exported VGGT-μ predictions in
@@ -26,6 +27,9 @@ const SCENES = [
   { id: 'cambridge_ShopFacade', label: 'Shop Facade', sub: '231' },
   { id: 'mixed_7scenes', label: 'Mixed scenes', sub: '7-Scenes' },
   { id: 'visloc_KingsCollege', label: 'Localization', sub: "King's College" },
+  { id: 'odometry_GreatCourt', label: 'Odometry', sub: 'Great Court' },
+  { id: 'odometry_StMarysChurch', label: 'Odometry', sub: "St Mary's" },
+  { id: 'odometry_KingsCollege', label: 'Odometry', sub: "King's College" },
 ] as const
 type SceneId = (typeof SCENES)[number]['id']
 
@@ -281,6 +285,8 @@ export function PoseViewer() {
     }
     t.layer = new THREE.Group()
     t.root.add(t.layer)
+    // odometry scenes draw in their own component
+    if (sceneId.startsWith('odometry')) return
 
     const dir = DATA + sceneId + '/'
     const kind = sceneId.startsWith('cambridge') ? 'cambridge' : sceneId.startsWith('mixed') ? 'mixed' : 'visloc'
@@ -477,6 +483,7 @@ export function PoseViewer() {
   }, [picked, data])
 
   const cam = data?.kind === 'cambridge' ? data : null
+  const odometry = sceneId.startsWith('odometry')
   const n = cam?.frames ?? 0
 
   return (
@@ -491,7 +498,7 @@ export function PoseViewer() {
             }}
             className={cn(
               'rounded-full border px-3 py-1 text-xs transition-colors',
-              i === 5 && 'sm:ml-3',
+              (i === 5 || i === 7) && 'sm:ml-3',
               s.id === sceneId ? 'border-foreground/20 bg-foreground text-background' : 'border-border text-muted-foreground hover:text-foreground',
             )}
           >
@@ -501,8 +508,9 @@ export function PoseViewer() {
         ))}
       </div>
 
+      {odometry && <OdometryScene sceneId={sceneId} />}
       <div
-        className="relative aspect-[4/3] w-full sm:aspect-[16/9]"
+        className={cn('relative aspect-[4/3] w-full sm:aspect-[16/9]', odometry && 'hidden')}
         onPointerDown={() => setInteracted(true)}
         onClick={onClick}
       >
@@ -569,7 +577,7 @@ export function PoseViewer() {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-border px-4 py-3">
+      <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-border px-4 py-3', odometry && 'hidden')}>
         {cam && (
           <>
             <button
