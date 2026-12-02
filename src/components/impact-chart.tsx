@@ -55,6 +55,7 @@ const SLOT: Record<string, number> = {
   romaomega: 6,
   orientation: 7,
   flopping: 8,
+  vggtmu: 9,
 }
 
 const MODES = [

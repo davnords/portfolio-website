@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 156,
+    "citations": 159,
     "hIndex": 5,
-    "stars": 1600,
-    "papers": 8
+    "stars": 1649,
+    "papers": 9
   },
   "milestones": [
     {
@@ -44,11 +44,11 @@
       "arxiv": "2604.04931",
       "title": "LoMa: Local Feature Matching Revisited",
       "published": "2026-04",
-      "citations": 29,
-      "reportedCitations": 29,
+      "citations": 30,
+      "reportedCitations": 30,
       "undated": 1,
       "monthly": {
-        "2026-11": 10,
+        "2026-11": 11,
         "2026-10": 6,
         "2026-09": 2,
         "2026-08": 1,
@@ -65,12 +65,12 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 91,
-      "reportedCitations": 91,
+      "citations": 93,
+      "reportedCitations": 93,
       "undated": 0,
       "monthly": {
         "2026-12": 1,
-        "2026-11": 23,
+        "2026-11": 25,
         "2026-10": 16,
         "2026-09": 9,
         "2026-08": 10,
@@ -186,6 +186,18 @@
         "2025-05": 1,
         "2025-02": 1
       }
+    },
+    {
+      "key": "vggtmu",
+      "label": "VGGT-μ",
+      "venue": "Pre-print",
+      "arxiv": "2611.36151",
+      "title": "VGGT-$\\mu$: Lightweight Relative Pose Regression at Scale",
+      "published": "2026-11",
+      "citations": 0,
+      "reportedCitations": 0,
+      "undated": 0,
+      "monthly": {}
     }
   ],
   "repos": [
@@ -195,8 +207,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 515,
-      "reportedStars": 515,
+      "stars": 517,
+      "reportedStars": 517,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -207,7 +219,7 @@
         "2026-09": 57,
         "2026-10": 29,
         "2026-11": 38,
-        "2026-12": 2
+        "2026-12": 4
       }
     },
     {
@@ -319,6 +331,19 @@
       "monthly": {
         "2025-05": 1,
         "2026-05": 1
+      }
+    },
+    {
+      "key": "vggtmu",
+      "label": "davnords/VGGT-Mu",
+      "repo": "davnords/VGGT-Mu",
+      "url": "https://github.com/davnords/VGGT-Mu",
+      "created": "2026-11",
+      "stars": 47,
+      "reportedStars": 47,
+      "monthly": {
+        "2026-11": 12,
+        "2026-12": 35
       }
     }
   ]

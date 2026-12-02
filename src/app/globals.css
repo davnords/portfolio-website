@@ -125,7 +125,9 @@
    its repo share a slot) and never to its rank, and the stack is drawn in slot
    order so every touching pair is one of the validated adjacent pairs.
    Light: worst adjacent CVD ΔE 9.1, normal-vision ΔE 19.6 on #ffffff.
-   Dark: same eight hues re-stepped for the dark surface, all >= 3:1 on #0a0a0a. */
+   Dark: same eight hues re-stepped for the dark surface, all >= 3:1 on #0a0a0a.
+   Slot 9 (cyan) came later; it only ever touches slot 8, red, across the
+   blue-yellow axis that survives every common CVD. */
 @layer base {
   :root {
     --series-1: #2a78d6;
@@ -136,6 +138,7 @@
     --series-6: #008300;
     --series-7: #4a3aa7;
     --series-8: #e34948;
+    --series-9: #0e93b8;
     --series-up: #006300;
   }
   .dark {
@@ -147,6 +150,7 @@
     --series-6: #008300;
     --series-7: #9085e9;
     --series-8: #e66767;
+    --series-9: #26a9cf;
     --series-up: #0ca30c;
   }
 }

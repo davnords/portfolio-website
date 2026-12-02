@@ -43,6 +43,7 @@ const PAPERS = [
   { key: "romaomega",   label: "RoMa-Ω", arxiv: "2609.09507", venue: "ECCVW 2026" },
   { key: "orientation", label: "LoMa-R", arxiv: "2604.11809", venue: "CVPRW 2026" },
   { key: "flopping",    label: "Flopping",    arxiv: "2502.05169", venue: "ICML 2025 Spotlight" },
+  { key: "vggtmu",      label: "VGGT-μ",      arxiv: "2611.36151", venue: "Pre-print" },
 ];
 
 const REPOS = [
@@ -53,6 +54,7 @@ const REPOS = [
   { key: "octic",     repo: "davnords/octic-vits" },
   { key: "romaomega", repo: "davnords/RoMa-Omega" },
   { key: "flopping",  repo: "georg-bn/flopping-for-flops" },
+  { key: "vggtmu",    repo: "davnords/vggt-mu" },
 ];
 
 /** Events worth pinning on the time axis — the spikes line up with these. */

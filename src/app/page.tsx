@@ -47,6 +47,8 @@ type PublicationLink = {
 
 type Publication = {
   title: string
+  /** rendered in place of the title when the name has styling plain text can't carry */
+  display?: React.ReactNode
   authors: string[]
   venue: string
   venueTone?: "conference" | "preprint"
@@ -134,7 +136,7 @@ function SelectedPublication({ pub }: { pub: Publication }) {
           </div>
         )}
         <div className="min-w-0">
-          <h4 className="text-base font-semibold leading-snug sm:text-lg">{pub.title}</h4>
+          <h4 className="text-base font-semibold leading-snug sm:text-lg">{pub.display ?? pub.title}</h4>
           <AuthorList authors={pub.authors} className="mt-1.5" />
           <VenueLine pub={pub} className="mt-1.5" />
           {pub.summary && <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{pub.summary}</p>}
@@ -149,7 +151,7 @@ function SelectedPublication({ pub }: { pub: Publication }) {
 function AdditionalPublication({ pub }: { pub: Publication }) {
   return (
     <article className="py-5 first:pt-0 last:pb-0">
-      <h4 className="font-medium leading-snug">{pub.title}</h4>
+      <h4 className="font-medium leading-snug">{pub.display ?? pub.title}</h4>
       <AuthorList authors={pub.authors} className="mt-1.5" />
       <VenueLine pub={pub} className="mt-1.5" />
       <PublicationLinks links={pub.links} className="mt-3" />
@@ -168,6 +170,13 @@ function bibtex(id: string): PublicationLink {
 function code(repo: string): PublicationLink {
   return { label: "Code", href: `https://github.com/${repo}`, icon: "code" }
 }
+
+/** The paper writes the name as \mathsf{A}\cdot LoMa: a sans-serif A and a centred dot. */
+const ALOMA = (
+  <span className="whitespace-nowrap">
+    A<span className="mx-[0.06em]">·</span>LoMa
+  </span>
+)
 
 const SELECTED_PUBLICATIONS: Publication[] = [
   {
@@ -238,6 +247,34 @@ const SELECTED_PUBLICATIONS: Publication[] = [
 ]
 
 const ADDITIONAL_PUBLICATIONS: Publication[] = [
+  {
+    title: "VGGT-μ: Lightweight Relative Pose Regression at Scale",
+    authors: [
+      "Ludvig Dillén*",
+      `${ME}*`,
+      "Xinyue Zhang",
+      "Yaroslava Lochman",
+      "Janne Heikkilä",
+      "Fredrik Kahl",
+      "Viktor Larsson",
+    ],
+    venue: "Pre-print, 2026",
+    venueTone: "preprint",
+    links: [
+      arxiv("2611.36151"),
+      code("davnords/vggt-mu"),
+      { label: "Project page", href: "/vggt-mu", icon: "page", internal: true },
+      bibtex("2611.36151"),
+    ],
+  },
+  {
+    title: "ALoMa: Affine Correspondences Beyond Patches",
+    display: <>{ALOMA}: Affine Correspondences Beyond Patches</>,
+    authors: [ME, "Georg Bökman", "Viktor Larsson", "Fredrik Kahl", "Jonathan Ventura"],
+    venue: "Pre-print, 2026",
+    venueTone: "preprint",
+    links: [arxiv("2611.18170"), code("davnords/loma"), bibtex("2611.18170")],
+  },
   {
     title: "Poincar3: Emergent Multi-View Geometry Through Self-Distillation",
     authors: [ME, "Thibaut Loiseau", "Vincent Lepetit", "Michael Felsberg", "Guillaume Bourmaud", "Fredrik Kahl"],
