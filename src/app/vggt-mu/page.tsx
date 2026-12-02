@@ -14,6 +14,7 @@ import {
 } from "@/components/vggt-mu/charts"
 import { Downstream } from "@/components/vggt-mu/downstream"
 import { LazyPoseViewer } from "@/components/vggt-mu/pose-viewer-lazy"
+import { LazyReconPlayer } from "@/components/vggt-mu/recon-player-lazy"
 import { CountUp } from "@/components/vggt-mu/count-up"
 
 export const metadata = {
@@ -275,6 +276,41 @@ export default function VggtMuPage() {
             lead="Every camera VGGT-μ predicted for five Cambridge Landmarks scenes, each from one forward pass and drawn with its own image. Scrub through the sequence, colour by error or by the predicted uncertainty, and click a camera to see its frame. The mixed-scene and localization results are here too."
           />
           <LazyPoseViewer />
+        </section>
+
+        {/* --------------------------------------------------- reconstruction */}
+        <section id="reconstruct" className="scroll-mt-20 border-t border-border py-16 sm:py-20">
+          <SectionHeading
+            eyebrow="Reconstruction"
+            title={
+              <>
+                From images to a refined 3D model. <span className="text-muted-foreground">In seconds.</span>
+              </>
+            }
+            lead={
+              <>
+                VGGT-μ&apos;s cameras are a strong enough start that refinement converges in a handful of rounds. Replayed
+                from recorded GPU runs: LoMa features, VGGT-μ cameras in one forward pass, matching, then five rounds of
+                triangulation and bundle adjustment, our GPU reimplementation of{" "}
+                <a
+                  href="https://keystone-refine.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-foreground underline underline-offset-4"
+                >
+                  Keystone
+                </a>{" "}
+                (Aung et al., 2026). The clock shows real seconds on one GH200; cameras are coloured by their pose error.
+              </>
+            }
+          />
+          <LazyReconPlayer />
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Over all 25 ETH3D scenes, the pipeline reaches a mean AUC@1/3/5 of{" "}
+            <span className="font-medium text-foreground">83.0 / 93.4 / 95.8</span> in about 5 s per scene, end to end.
+            Keystone&apos;s CPU refinement alone takes about 61 s per scene for 81.9 / 93.0 / 95.6. Cinematic mode gives each
+            stage its own screen time, and the badge under the clock says how much it is slowed down or sped up.
+          </p>
         </section>
 
         {/* ------------------------------------------------------- downstream */}
