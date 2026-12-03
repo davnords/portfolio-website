@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-03",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 159,
+    "citations": 161,
     "hIndex": 5,
-    "stars": 1649,
+    "stars": 1658,
     "papers": 9
   },
   "milestones": [
@@ -65,11 +65,12 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 93,
-      "reportedCitations": 93,
+      "citations": 95,
+      "reportedCitations": 95,
       "undated": 0,
       "monthly": {
-        "2026-12": 1,
+        "2027-02": 1,
+        "2026-12": 2,
         "2026-11": 25,
         "2026-10": 16,
         "2026-09": 9,
@@ -207,8 +208,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 517,
-      "reportedStars": 517,
+      "stars": 518,
+      "reportedStars": 518,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -219,7 +220,7 @@
         "2026-09": 57,
         "2026-10": 29,
         "2026-11": 38,
-        "2026-12": 4
+        "2026-12": 5
       }
     },
     {
@@ -339,11 +340,11 @@
       "repo": "davnords/VGGT-Mu",
       "url": "https://github.com/davnords/VGGT-Mu",
       "created": "2026-11",
-      "stars": 47,
-      "reportedStars": 47,
+      "stars": 55,
+      "reportedStars": 55,
       "monthly": {
         "2026-11": 12,
-        "2026-12": 35
+        "2026-12": 43
       }
     }
   ]
