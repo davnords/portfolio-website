@@ -69,6 +69,7 @@ const MILESTONES = [
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const monthOf = (date) => (date ? String(date).slice(0, 7) : null);
+const THIS_MONTH = monthOf(new Date().toISOString());
 
 const MAX_WAIT = 120000;
 
@@ -176,6 +177,9 @@ async function fetchCitations({ key, label, arxiv, venue }, meta) {
       // which lands citations before the cited paper existed. Clamp rather than
       // drop, so the count stays right and the curve stays monotone.
       if (month && published && month < published) month = published;
+      // Journals also date issues months ahead, which would stretch the chart's
+      // timeline into the future. Clamp those to the current month.
+      if (month && month > THIS_MONTH) month = THIS_MONTH;
       // No date at all: place it at the cited paper's release, the earliest
       // month it could plausibly belong to, so the curve still sums to the
       // headline total. Counted in `undated` so the chart can disclose it.
