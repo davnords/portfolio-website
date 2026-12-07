@@ -5,17 +5,18 @@ import { MoonIcon, SunIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 
-export function ModeToggle() {
+export function ModeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme()
 
   return (
     <Button
       variant="outline"
       size="icon"
+      className={className}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      <SunIcon className="h-[1.2rem] w-[1.2rem] hidden dark:block" />
-      <MoonIcon className="h-[1.2rem] w-[1.2rem] dark:hidden" />
+      <SunIcon className="h-4 w-4 hidden dark:block" />
+      <MoonIcon className="h-4 w-4 dark:hidden" />
       <span className="sr-only">Toggle theme</span>
     </Button>
   )
