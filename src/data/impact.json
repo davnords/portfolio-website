@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-07",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 168,
+    "citations": 169,
     "hIndex": 5,
-    "stars": 1677,
+    "stars": 1684,
     "papers": 9
   },
   "milestones": [
@@ -65,12 +65,12 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 100,
-      "reportedCitations": 100,
+      "citations": 101,
+      "reportedCitations": 101,
       "undated": 0,
       "monthly": {
         "2027-02": 1,
-        "2026-12": 7,
+        "2026-12": 8,
         "2026-11": 25,
         "2026-10": 16,
         "2026-09": 9,
@@ -209,8 +209,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 518,
-      "reportedStars": 518,
+      "stars": 521,
+      "reportedStars": 521,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -221,7 +221,7 @@
         "2026-09": 57,
         "2026-10": 29,
         "2026-11": 38,
-        "2026-12": 5
+        "2026-12": 8
       }
     },
     {
@@ -230,8 +230,8 @@
       "repo": "Parskatt/RoMaV2",
       "url": "https://github.com/Parskatt/RoMaV2",
       "created": "2025-11",
-      "stars": 796,
-      "reportedStars": 796,
+      "stars": 799,
+      "reportedStars": 799,
       "monthly": {
         "2025-11": 309,
         "2025-12": 62,
@@ -246,7 +246,7 @@
         "2026-09": 43,
         "2026-10": 30,
         "2026-11": 31,
-        "2026-12": 6
+        "2026-12": 9
       }
     },
     {
@@ -314,12 +314,13 @@
       "repo": "davnords/RoMa-Omega",
       "url": "https://github.com/davnords/RoMa-Omega",
       "created": "2026-07",
-      "stars": 74,
-      "reportedStars": 74,
+      "stars": 75,
+      "reportedStars": 75,
       "monthly": {
         "2026-09": 59,
         "2026-10": 9,
-        "2026-11": 6
+        "2026-11": 6,
+        "2026-12": 1
       }
     },
     {
