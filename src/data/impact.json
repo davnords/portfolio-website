@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 170,
+    "citations": 175,
     "hIndex": 5,
-    "stars": 1686,
+    "stars": 1690,
     "papers": 9
   },
   "milestones": [
@@ -44,11 +44,12 @@
       "arxiv": "2604.04931",
       "title": "LoMa: Local Feature Matching Revisited",
       "published": "2026-04",
-      "citations": 30,
-      "reportedCitations": 30,
+      "citations": 32,
+      "reportedCitations": 32,
       "undated": 1,
       "monthly": {
-        "2026-11": 11,
+        "2026-12": 1,
+        "2026-11": 12,
         "2026-10": 6,
         "2026-09": 2,
         "2026-08": 1,
@@ -65,11 +66,11 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 102,
-      "reportedCitations": 102,
+      "citations": 104,
+      "reportedCitations": 104,
       "undated": 0,
       "monthly": {
-        "2026-12": 10,
+        "2026-12": 12,
         "2026-11": 25,
         "2026-10": 16,
         "2026-09": 9,
@@ -195,10 +196,12 @@
       "arxiv": "2611.36151",
       "title": "VGGT-$\\mu$: Lightweight Relative Pose Regression at Scale",
       "published": "2026-11",
-      "citations": 0,
-      "reportedCitations": 0,
+      "citations": 1,
+      "reportedCitations": 1,
       "undated": 0,
-      "monthly": {}
+      "monthly": {
+        "2026-12": 1
+      }
     }
   ],
   "repos": [
@@ -208,8 +211,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 521,
-      "reportedStars": 521,
+      "stars": 523,
+      "reportedStars": 523,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -220,7 +223,7 @@
         "2026-09": 57,
         "2026-10": 29,
         "2026-11": 38,
-        "2026-12": 8
+        "2026-12": 10
       }
     },
     {
@@ -229,8 +232,8 @@
       "repo": "Parskatt/RoMaV2",
       "url": "https://github.com/Parskatt/RoMaV2",
       "created": "2025-11",
-      "stars": 801,
-      "reportedStars": 801,
+      "stars": 802,
+      "reportedStars": 802,
       "monthly": {
         "2025-11": 309,
         "2025-12": 62,
@@ -245,7 +248,7 @@
         "2026-09": 43,
         "2026-10": 30,
         "2026-11": 31,
-        "2026-12": 11
+        "2026-12": 12
       }
     },
     {
@@ -341,11 +344,11 @@
       "repo": "davnords/VGGT-Mu",
       "url": "https://github.com/davnords/VGGT-Mu",
       "created": "2026-11",
-      "stars": 69,
-      "reportedStars": 69,
+      "stars": 70,
+      "reportedStars": 70,
       "monthly": {
         "2026-11": 12,
-        "2026-12": 57
+        "2026-12": 58
       }
     }
   ]
