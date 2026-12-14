@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2026-12-14",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 183,
+    "citations": 185,
     "hIndex": 5,
-    "stars": 1702,
+    "stars": 1706,
     "papers": 9
   },
   "milestones": [
@@ -44,11 +44,11 @@
       "arxiv": "2604.04931",
       "title": "LoMa: Local Feature Matching Revisited",
       "published": "2026-04",
-      "citations": 33,
-      "reportedCitations": 33,
+      "citations": 34,
+      "reportedCitations": 34,
       "undated": 1,
       "monthly": {
-        "2026-12": 2,
+        "2026-12": 3,
         "2026-11": 12,
         "2026-10": 6,
         "2026-09": 2,
@@ -66,11 +66,11 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 111,
-      "reportedCitations": 111,
+      "citations": 112,
+      "reportedCitations": 112,
       "undated": 0,
       "monthly": {
-        "2026-12": 19,
+        "2026-12": 20,
         "2026-11": 25,
         "2026-10": 16,
         "2026-09": 9,
@@ -211,8 +211,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 524,
-      "reportedStars": 524,
+      "stars": 525,
+      "reportedStars": 525,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -223,7 +223,7 @@
         "2026-09": 57,
         "2026-10": 29,
         "2026-11": 38,
-        "2026-12": 11
+        "2026-12": 12
       }
     },
     {
@@ -344,11 +344,11 @@
       "repo": "davnords/VGGT-Mu",
       "url": "https://github.com/davnords/VGGT-Mu",
       "created": "2026-11",
-      "stars": 78,
-      "reportedStars": 78,
+      "stars": 81,
+      "reportedStars": 81,
       "monthly": {
         "2026-11": 12,
-        "2026-12": 66
+        "2026-12": 69
       }
     }
   ]
