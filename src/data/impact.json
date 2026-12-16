@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-16",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 185,
+    "citations": 186,
     "hIndex": 5,
-    "stars": 1706,
+    "stars": 1708,
     "papers": 9
   },
   "milestones": [
@@ -66,11 +66,11 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 112,
-      "reportedCitations": 112,
+      "citations": 113,
+      "reportedCitations": 113,
       "undated": 0,
       "monthly": {
-        "2026-12": 20,
+        "2026-12": 21,
         "2026-11": 25,
         "2026-10": 16,
         "2026-09": 9,
@@ -232,8 +232,8 @@
       "repo": "Parskatt/RoMaV2",
       "url": "https://github.com/Parskatt/RoMaV2",
       "created": "2025-11",
-      "stars": 804,
-      "reportedStars": 804,
+      "stars": 806,
+      "reportedStars": 806,
       "monthly": {
         "2025-11": 309,
         "2025-12": 62,
@@ -248,7 +248,7 @@
         "2026-09": 43,
         "2026-10": 30,
         "2026-11": 31,
-        "2026-12": 14
+        "2026-12": 16
       }
     },
     {
