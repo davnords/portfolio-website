@@ -7,7 +7,7 @@
   "totals": {
     "citations": 186,
     "hIndex": 5,
-    "stars": 1708,
+    "stars": 1711,
     "papers": 9
   },
   "milestones": [
@@ -211,8 +211,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 525,
-      "reportedStars": 525,
+      "stars": 527,
+      "reportedStars": 527,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -223,7 +223,7 @@
         "2026-09": 57,
         "2026-10": 29,
         "2026-11": 38,
-        "2026-12": 12
+        "2026-12": 14
       }
     },
     {
@@ -232,10 +232,10 @@
       "repo": "Parskatt/RoMaV2",
       "url": "https://github.com/Parskatt/RoMaV2",
       "created": "2025-11",
-      "stars": 806,
-      "reportedStars": 806,
+      "stars": 807,
+      "reportedStars": 807,
       "monthly": {
-        "2025-11": 309,
+        "2025-11": 308,
         "2025-12": 62,
         "2026-01": 57,
         "2026-02": 21,
@@ -248,7 +248,7 @@
         "2026-09": 43,
         "2026-10": 30,
         "2026-11": 31,
-        "2026-12": 16
+        "2026-12": 18
       }
     },
     {
