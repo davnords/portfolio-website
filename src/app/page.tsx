@@ -389,15 +389,14 @@ const ADDITIONAL_PUBLICATIONS: Publication[] = [
     links: [arxiv("2611.18170"), code("davnords/loma"), bibtex("2611.18170")],
   },
   {
-    title: "Poincar3: Emergent Multi-View Geometry Through Self-Distillation",
+    title: "Poincar3: Multi-View Self-Distillation for 3D Representation Learning",
     authors: [ME, "Thibaut Loiseau", "Vincent Lepetit", "Michael Felsberg", "Guillaume Bourmaud", "Fredrik Kahl"],
-    venue: "Pre-print, 2026",
-    venueTone: "preprint",
+    venue: "ICLR 2027",
     links: [
       arxiv("2609.39227"),
       code("davnords/poincar3"),
       { label: "Project page", href: "/poincar3", icon: "page", internal: true },
-      bibtex("2609.39227"),
+      { label: "BibTeX", href: "/poincar3#bibtex", icon: "bibtex", internal: true },
     ],
   },
   {
@@ -453,6 +452,21 @@ const SUPERVISED_PUBLICATIONS: (Publication & { role: React.ReactNode })[] = [
 
 /** Where the papers were presented; pins on the hero globe. */
 const CONFERENCES: GlobeMarker[] = [
+    {
+      lat: 37.784,
+      lng: -122.401,
+      src: "/logos/iclr2027.svg",
+      label: "ICLR 2027",
+      name: "International Conference on Learning Representations",
+      location: "San Francisco, CA, USA",
+      dates: "April 2027",
+      papers: [
+        {
+          title: "Poincar3: Multi-View Self-Distillation for 3D Representation Learning",
+          href: "/poincar3",
+        },
+      ],
+    },
     {
       lat: 39.74,
       lng: -104.99,
@@ -646,6 +660,16 @@ export default function Home() {
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <Section id="news" index="01" title="News">
           <div className="divide-y">
+            <Row meta={<time dateTime="2026-12">Dec 2026</time>}>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                <Strong>Poincar3</Strong> accepted at ICLR 2027, now titled{" "}
+                <em>Poincar3: Multi-View Self-Distillation for 3D Representation Learning</em>.{" "}
+                <Link href="/poincar3" className="font-medium text-foreground underline underline-offset-4 hover:text-brand">
+                  Project page
+                </Link>
+                .
+              </p>
+            </Row>
             <Row meta={<time dateTime="2026-09">Sep 2026</time>}>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 Pre-print released for <Strong>Poincar3</Strong>, emerging multi-view geometry from self-distillation

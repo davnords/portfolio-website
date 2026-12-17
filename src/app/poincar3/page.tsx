@@ -12,11 +12,11 @@ import { CopyBlock, Figure } from "@/components/poincar3/figure"
 import { PseudoCode } from "@/components/poincar3/pseudocode"
 
 export const metadata = {
-  title: "Poincar3: Emergent Multi-View Geometry Through Self-Distillation",
+  title: "Poincar3: Multi-View Self-Distillation for 3D Representation Learning (ICLR 2027)",
   description:
     "Poincar3 learns 3D-aware visual representations from unlabeled image sequences through multi-view self-distillation — no RGB reconstruction, no 3D supervision.",
   openGraph: {
-    title: "Poincar3: Emergent Multi-View Geometry Through Self-Distillation",
+    title: "Poincar3: Multi-View Self-Distillation for 3D Representation Learning (ICLR 2027)",
     description:
       "Multi-view self-distillation yields state-of-the-art self-supervised features for pose estimation, reconstruction and zero-shot correspondence.",
     images: ["/projects/poincar3/attention_grid.jpg"],
@@ -107,14 +107,11 @@ const seese3Bibtex = `@inproceedings{chen2026seese3,
       year={2026},
 }`
 
-const bibtex = `@misc{nordstrom2026emergentmultiview,
-      title={Emergent Multi-View Geometry Through Self-Distillation}, 
+const bibtex = `@inproceedings{nordstrom2027poincar3,
+      title={Poincar3: Multi-View Self-Distillation for 3D Representation Learning},
       author={David Nordström and Thibaut Loiseau and Vincent Lepetit and Michael Felsberg and Guillaume Bourmaud and Fredrik Kahl},
-      year={2026},
-      eprint={2609.39227},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2609.39227}, 
+      booktitle={International Conference on Learning Representations (ICLR)},
+      year={2027},
 }`
 
 function SectionHeading({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: React.ReactNode }) {
@@ -169,7 +166,7 @@ export default function Poincar3Page() {
         <div className="mx-auto w-full max-w-4xl px-4 py-20 text-center sm:px-6">
           <div className="mb-7 flex flex-wrap items-center justify-center gap-2">
             <span className="rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-              Preprint
+              ICLR 2027
             </span>
             <span className="rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
               SSL for 3D vision
@@ -181,9 +178,9 @@ export default function Poincar3Page() {
             <sup className="ml-0.5 tracking-normal text-[10px]">†</sup>
           </p>
           <h1 className="text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
-            Emergent Multi-View Geometry
+            Multi-View Self-Distillation
             <br className="hidden sm:block" />{" "}
-            <span className="text-muted-foreground">Through Self-Distillation</span>
+            <span className="text-muted-foreground">for 3D Representation Learning</span>
           </h1>
 
           <div className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-x-2.5 gap-y-1 text-[15px]">
@@ -239,6 +236,12 @@ export default function Poincar3Page() {
               <a href="https://arxiv.org/abs/2609.39227" target="_blank" rel="noopener noreferrer">
                 <FileTextIcon className="h-4 w-4" />
                 Paper
+              </a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href="https://openreview.net/forum?id=m3PWWodvGp" target="_blank" rel="noopener noreferrer">
+                <FileTextIcon className="h-4 w-4" />
+                OpenReview
               </a>
             </Button>
           </div>
@@ -611,7 +614,7 @@ export default function Poincar3Page() {
         </section>
 
         {/* ---------------------------------------------------------- bibtex */}
-        <section className="border-t border-border py-16 sm:py-20">
+        <section id="bibtex" className="scroll-mt-20 border-t border-border py-16 sm:py-20">
           <SectionHeading eyebrow="Cite" title="BibTeX" />
           <CopyBlock text={bibtex} language="bibtex" />
 
