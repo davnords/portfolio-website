@@ -324,6 +324,20 @@ const SELECTED_PUBLICATIONS: Publication[] = [
     ],
   },
   {
+    title: "Poincar3: Multi-View Self-Distillation for 3D Representation Learning",
+    authors: [ME, "Thibaut Loiseau", "Vincent Lepetit", "Michael Felsberg", "Guillaume Bourmaud", "Fredrik Kahl"],
+    venue: "ICLR 2027",
+    image: "/projects/poincar3/attention_grid.jpg",
+    summary:
+      "Multi-view self-distillation trained from scratch, with no RGB reconstruction and no 3D labels. Outperforms DINOv3, MuM, and Muskie on correspondence, pose estimation, and 3D reconstruction.",
+    links: [
+      arxiv("2609.39227"),
+      code("davnords/poincar3"),
+      { label: "Project page", href: "/poincar3", icon: "page", internal: true },
+      { label: "BibTeX", href: "/poincar3#bibtex", icon: "bibtex", internal: true },
+    ],
+  },
+  {
     title: "MuM: Multi-View Masked Image Modeling for 3D Vision",
     authors: [ME, "Johan Edstedt", "Fredrik Kahl", "Georg Bökman"],
     venue: "CVPR 2026",
@@ -346,16 +360,6 @@ const SELECTED_PUBLICATIONS: Publication[] = [
     summary:
       "Builds 8-fold symmetry into Vision Transformers, reducing compute while improving performance through equivariance.",
     links: [arxiv("2505.15441"), code("davnords/octic-vits"), bibtex("2505.15441")],
-  },
-  {
-    title: "Flopping for FLOPs: Leveraging Equivariance for Computational Efficiency",
-    authors: ["Georg Bökman", ME, "Fredrik Kahl"],
-    venue: "ICML 2025",
-    tag: "Spotlight",
-    image: "/projects/flopping/flopping.png",
-    summary:
-      "Flopping-equivariance in modern vision architectures reduces FLOPs and improves performance — a free lunch from symmetry.",
-    links: [arxiv("2502.05169"), code("georg-bn/flopping-for-flops"), bibtex("2502.05169")],
   },
 ]
 
@@ -389,17 +393,6 @@ const ADDITIONAL_PUBLICATIONS: Publication[] = [
     links: [arxiv("2611.18170"), code("davnords/loma"), bibtex("2611.18170")],
   },
   {
-    title: "Poincar3: Multi-View Self-Distillation for 3D Representation Learning",
-    authors: [ME, "Thibaut Loiseau", "Vincent Lepetit", "Michael Felsberg", "Guillaume Bourmaud", "Fredrik Kahl"],
-    venue: "ICLR 2027",
-    links: [
-      arxiv("2609.39227"),
-      code("davnords/poincar3"),
-      { label: "Project page", href: "/poincar3", icon: "page", internal: true },
-      { label: "BibTeX", href: "/poincar3#bibtex", icon: "bibtex", internal: true },
-    ],
-  },
-  {
     title: "RoMa v2: Harder Better Faster Denser Feature Matching",
     authors: [
       "Johan Edstedt",
@@ -423,6 +416,13 @@ const ADDITIONAL_PUBLICATIONS: Publication[] = [
     venue: "ECCV 2026",
     tag: "Workshop",
     links: [arxiv("2609.09507"), code("davnords/roma-omega"), bibtex("2609.09507")],
+  },
+  {
+    title: "Flopping for FLOPs: Leveraging Equivariance for Computational Efficiency",
+    authors: ["Georg Bökman", ME, "Fredrik Kahl"],
+    venue: "ICML 2025",
+    tag: "Spotlight",
+    links: [arxiv("2502.05169"), code("georg-bn/flopping-for-flops"), bibtex("2502.05169")],
   },
   {
     title: "Who Handles Orientation? Investigating Invariance in Feature Matching",
@@ -683,7 +683,7 @@ export default function Home() {
             <Row meta={<time dateTime="2026-06">Jun 2026</time>}>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 3 papers accepted at ECCV 2026: <Strong>LoMa</Strong>{" "}
-                <span className={cn("font-semibold", VENUE_TAG_COLORS.Oral)}>(Oral)</span>, <Strong>Octic ViTs</Strong>,
+                <span className={cn("font-semibold", VENUE_TAG_COLORS.Oral)}>(Oral)</span>, <Strong>Quick ViTs</Strong>,
                 and <Strong>RoMa v2</Strong> <span className={cn("font-semibold", VENUE_TAG_COLORS.Oral)}>(Oral)</span>.
                 Also, <Strong>RoMa-Ω</Strong> accepted at the SFM-DL workshop.
               </p>

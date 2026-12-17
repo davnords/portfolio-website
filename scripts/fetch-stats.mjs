@@ -39,7 +39,7 @@ const PAPERS = [
   { key: "romav2",      label: "RoMa v2",     arxiv: "2511.15706", venue: "ECCV 2026 Oral" },
   { key: "mum",         label: "MuM",         arxiv: "2511.17309", venue: "CVPR 2026" },
   { key: "poincar3",    label: "Poincar3",    arxiv: "2609.39227", venue: "ICLR 2027" },
-  { key: "octic",       label: "Octic ViTs",  arxiv: "2505.15441", venue: "ECCV 2026" },
+  { key: "octic",       label: "Quick ViTs",  arxiv: "2505.15441", venue: "ECCV 2026" },
   { key: "romaomega",   label: "RoMa-Ω", arxiv: "2609.09507", venue: "ECCVW 2026" },
   { key: "orientation", label: "LoMa-R", arxiv: "2604.11809", venue: "CVPRW 2026" },
   { key: "flopping",    label: "Flopping",    arxiv: "2502.05169", venue: "ICML 2025 Spotlight" },

@@ -115,7 +115,7 @@
     },
     {
       "key": "octic",
-      "label": "Octic ViTs",
+      "label": "Quick ViTs",
       "venue": "ECCV 2026",
       "arxiv": "2505.15441",
       "title": "Quick ViTs: Speeding up Vision Transformers Through Equivariance",
