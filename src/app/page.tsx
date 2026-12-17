@@ -339,7 +339,7 @@ const SELECTED_PUBLICATIONS: Publication[] = [
     ],
   },
   {
-    title: "Octic Vision Transformers: Quicker ViTs Through Equivariance",
+    title: "Quick ViTs: Speeding up Vision Transformers through Equivariance",
     authors: [ME, "Johan Edstedt", "Fredrik Kahl", "Georg Bökman"],
     venue: "ECCV 2026",
     image: "/projects/octic/method.png",
@@ -523,7 +523,7 @@ const CONFERENCES: GlobeMarker[] = [
           href: "https://arxiv.org/abs/2511.15706",
         },
         {
-          title: "Octic Vision Transformers: Quicker ViTs Through Equivariance",
+          title: "Quick ViTs: Speeding up Vision Transformers through Equivariance",
           href: "https://arxiv.org/abs/2505.15441",
         },
         {
