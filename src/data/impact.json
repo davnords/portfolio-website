@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-19",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 189,
-    "hIndex": 5,
-    "stars": 1714,
+    "citations": 194,
+    "hIndex": 6,
+    "stars": 1713,
     "papers": 9
   },
   "milestones": [
@@ -44,14 +44,14 @@
       "arxiv": "2604.04931",
       "title": "LoMa: Local Feature Matching Revisited",
       "published": "2026-04",
-      "citations": 34,
-      "reportedCitations": 34,
+      "citations": 35,
+      "reportedCitations": 35,
       "undated": 1,
       "monthly": {
         "2026-12": 3,
         "2026-11": 12,
         "2026-10": 6,
-        "2026-09": 2,
+        "2026-09": 3,
         "2026-08": 1,
         "2026-07": 2,
         "2026-06": 2,
@@ -66,16 +66,16 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 116,
-      "reportedCitations": 116,
+      "citations": 118,
+      "reportedCitations": 118,
       "undated": 0,
       "monthly": {
         "2026-12": 24,
         "2026-11": 25,
         "2026-10": 16,
-        "2026-09": 9,
+        "2026-09": 10,
         "2026-08": 10,
-        "2026-07": 7,
+        "2026-07": 8,
         "2026-06": 7,
         "2026-05": 2,
         "2026-04": 4,
@@ -106,7 +106,7 @@
       "label": "Poincar3",
       "venue": "ICLR 2027",
       "arxiv": "2609.39227",
-      "title": "Emergent Multi-View Geometry Through Self-Distillation",
+      "title": "Poincar3: Multi-View Self-Distillation for 3D Representation Learning",
       "published": "2026-09",
       "citations": 0,
       "reportedCitations": 0,
@@ -138,13 +138,14 @@
       "arxiv": "2609.09507",
       "title": "RoMa-Ω: What Feed-Forward 3D Models Know About Image Matching",
       "published": "2026-09",
-      "citations": 5,
-      "reportedCitations": 5,
+      "citations": 6,
+      "reportedCitations": 6,
       "undated": 0,
       "monthly": {
         "2026-12": 2,
         "2026-11": 2,
-        "2026-10": 1
+        "2026-10": 1,
+        "2026-09": 1
       }
     },
     {
@@ -196,11 +197,12 @@
       "arxiv": "2611.36151",
       "title": "VGGT-$\\mu$: Lightweight Relative Pose Regression at Scale",
       "published": "2026-11",
-      "citations": 1,
-      "reportedCitations": 1,
+      "citations": 2,
+      "reportedCitations": 2,
       "undated": 0,
       "monthly": {
-        "2026-12": 1
+        "2026-12": 1,
+        "2026-11": 1
       }
     }
   ],
@@ -257,13 +259,13 @@
       "repo": "davnords/MuM",
       "url": "https://github.com/davnords/MuM",
       "created": "2025-10",
-      "stars": 130,
-      "reportedStars": 130,
+      "stars": 129,
+      "reportedStars": 129,
       "monthly": {
         "2025-11": 50,
         "2025-12": 15,
         "2026-01": 2,
-        "2026-02": 2,
+        "2026-02": 1,
         "2026-03": 2,
         "2026-04": 12,
         "2026-05": 5,
