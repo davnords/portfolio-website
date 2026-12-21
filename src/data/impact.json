@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 195,
+    "citations": 198,
     "hIndex": 6,
-    "stars": 1715,
+    "stars": 1721,
     "papers": 9
   },
   "milestones": [
@@ -66,17 +66,17 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 119,
-      "reportedCitations": 119,
+      "citations": 121,
+      "reportedCitations": 121,
       "undated": 0,
       "monthly": {
-        "2026-12": 25,
+        "2026-12": 26,
         "2026-11": 25,
         "2026-10": 16,
         "2026-09": 10,
         "2026-08": 10,
         "2026-07": 8,
-        "2026-06": 7,
+        "2026-06": 8,
         "2026-05": 2,
         "2026-04": 4,
         "2026-03": 8,
@@ -173,8 +173,8 @@
       "arxiv": "2502.05169",
       "title": "Flopping for FLOPs: Leveraging equivariance for computational efficiency",
       "published": "2025-02",
-      "citations": 12,
-      "reportedCitations": 12,
+      "citations": 13,
+      "reportedCitations": 13,
       "undated": 1,
       "monthly": {
         "2026-11": 1,
@@ -184,6 +184,7 @@
         "2026-04": 2,
         "2026-03": 1,
         "2026-02": 1,
+        "2025-11": 1,
         "2025-10": 1,
         "2025-06": 1,
         "2025-05": 1,
@@ -213,8 +214,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 527,
-      "reportedStars": 527,
+      "stars": 528,
+      "reportedStars": 528,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -225,7 +226,7 @@
         "2026-09": 57,
         "2026-10": 29,
         "2026-11": 38,
-        "2026-12": 14
+        "2026-12": 15
       }
     },
     {
@@ -283,11 +284,12 @@
       "repo": "davnords/poincar3",
       "url": "https://github.com/davnords/poincar3",
       "created": "2026-09",
-      "stars": 60,
-      "reportedStars": 60,
+      "stars": 62,
+      "reportedStars": 62,
       "monthly": {
         "2026-10": 49,
-        "2026-11": 11
+        "2026-11": 11,
+        "2026-12": 2
       }
     },
     {
@@ -346,11 +348,11 @@
       "repo": "davnords/VGGT-Mu",
       "url": "https://github.com/davnords/VGGT-Mu",
       "created": "2026-11",
-      "stars": 84,
-      "reportedStars": 84,
+      "stars": 87,
+      "reportedStars": 87,
       "monthly": {
         "2026-11": 12,
-        "2026-12": 72
+        "2026-12": 75
       }
     }
   ]
