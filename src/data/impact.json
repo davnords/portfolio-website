@@ -1,5 +1,8 @@
 {
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-22",
+  "degraded": [
+    "MuM citations: 2026-12-21 snapshot"
+  ],
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
@@ -7,7 +10,7 @@
   "totals": {
     "citations": 198,
     "hIndex": 6,
-    "stars": 1721,
+    "stars": 1722,
     "papers": 9
   },
   "milestones": [
@@ -99,7 +102,8 @@
         "2026-10": 1,
         "2026-09": 4,
         "2025-11": 3
-      }
+      },
+      "stale": true
     },
     {
       "key": "poincar3",
@@ -348,11 +352,11 @@
       "repo": "davnords/VGGT-Mu",
       "url": "https://github.com/davnords/VGGT-Mu",
       "created": "2026-11",
-      "stars": 87,
-      "reportedStars": 87,
+      "stars": 88,
+      "reportedStars": 88,
       "monthly": {
         "2026-11": 12,
-        "2026-12": 75
+        "2026-12": 76
       }
     }
   ]
