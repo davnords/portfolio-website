@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-23",
   "degraded": [
-    "MuM citations: 2026-12-21 snapshot"
+    "MuM citations: 2026-12-22 snapshot"
   ],
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 198,
+    "citations": 207,
     "hIndex": 6,
     "stars": 1722,
     "papers": 9
@@ -47,11 +47,11 @@
       "arxiv": "2604.04931",
       "title": "LoMa: Local Feature Matching Revisited",
       "published": "2026-04",
-      "citations": 35,
-      "reportedCitations": 35,
+      "citations": 37,
+      "reportedCitations": 37,
       "undated": 1,
       "monthly": {
-        "2026-12": 3,
+        "2026-12": 5,
         "2026-11": 12,
         "2026-10": 6,
         "2026-09": 3,
@@ -69,11 +69,11 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 121,
-      "reportedCitations": 121,
+      "citations": 126,
+      "reportedCitations": 126,
       "undated": 0,
       "monthly": {
-        "2026-12": 26,
+        "2026-12": 30,
         "2026-11": 25,
         "2026-10": 16,
         "2026-09": 10,
@@ -81,7 +81,7 @@
         "2026-07": 8,
         "2026-06": 8,
         "2026-05": 2,
-        "2026-04": 4,
+        "2026-04": 5,
         "2026-03": 8,
         "2026-02": 1,
         "2025-11": 3
@@ -142,11 +142,11 @@
       "arxiv": "2609.09507",
       "title": "RoMa-Ω: What Feed-Forward 3D Models Know About Image Matching",
       "published": "2026-09",
-      "citations": 6,
-      "reportedCitations": 6,
+      "citations": 8,
+      "reportedCitations": 8,
       "undated": 0,
       "monthly": {
-        "2026-12": 2,
+        "2026-12": 4,
         "2026-11": 2,
         "2026-10": 1,
         "2026-09": 1
@@ -218,8 +218,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 528,
-      "reportedStars": 528,
+      "stars": 527,
+      "reportedStars": 527,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -227,7 +227,7 @@
         "2026-06": 77,
         "2026-07": 54,
         "2026-08": 27,
-        "2026-09": 57,
+        "2026-09": 56,
         "2026-10": 29,
         "2026-11": 38,
         "2026-12": 15
@@ -239,8 +239,8 @@
       "repo": "Parskatt/RoMaV2",
       "url": "https://github.com/Parskatt/RoMaV2",
       "created": "2025-11",
-      "stars": 809,
-      "reportedStars": 809,
+      "stars": 810,
+      "reportedStars": 810,
       "monthly": {
         "2025-11": 308,
         "2025-12": 62,
@@ -255,7 +255,7 @@
         "2026-09": 43,
         "2026-10": 30,
         "2026-11": 31,
-        "2026-12": 20
+        "2026-12": 21
       }
     },
     {
