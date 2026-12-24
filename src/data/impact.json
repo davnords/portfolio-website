@@ -1,14 +1,11 @@
 {
-  "generatedAt": "2026-12-23",
-  "degraded": [
-    "MuM citations: 2026-12-22 snapshot"
-  ],
+  "generatedAt": "2026-12-24",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 207,
+    "citations": 208,
     "hIndex": 6,
     "stars": 1722,
     "papers": 9
@@ -69,11 +66,11 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 126,
-      "reportedCitations": 126,
+      "citations": 127,
+      "reportedCitations": 127,
       "undated": 0,
       "monthly": {
-        "2026-12": 30,
+        "2026-12": 31,
         "2026-11": 25,
         "2026-10": 16,
         "2026-09": 10,
@@ -102,8 +99,7 @@
         "2026-10": 1,
         "2026-09": 4,
         "2025-11": 3
-      },
-      "stale": true
+      }
     },
     {
       "key": "poincar3",
