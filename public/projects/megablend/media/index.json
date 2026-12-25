@@ -1,0 +1,39 @@
+{
+ "places": [
+  {
+   "id": "sarena",
+   "name": "Painted Mosque, Tetovo",
+   "country": "North Macedonia",
+   "points": 7,
+   "lights": 2
+  },
+  {
+   "id": "beiteddine",
+   "name": "Beiteddine Palace",
+   "country": "Lebanon",
+   "points": 6,
+   "lights": 2
+  },
+  {
+   "id": "todaiji",
+   "name": "Great Buddha Hall, Tōdai-ji",
+   "country": "Japan",
+   "points": 7,
+   "lights": 1
+  },
+  {
+   "id": "vianden",
+   "name": "Vianden Castle",
+   "country": "Luxembourg",
+   "points": 7,
+   "lights": 1
+  },
+  {
+   "id": "kapellbruecke",
+   "name": "Chapel Bridge, Lucerne",
+   "country": "Switzerland",
+   "points": 8,
+   "lights": 1
+  }
+ ]
+}

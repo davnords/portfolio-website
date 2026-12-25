@@ -1,0 +1,116 @@
+{
+ "id": "kapellbruecke",
+ "name": "Chapel Bridge, Lucerne",
+ "country": "Switzerland",
+ "lights": [
+  {
+   "id": "day",
+   "name": "Day"
+  }
+ ],
+ "files": {
+  "picture": "{point}_{light}.webp",
+  "small": "{point}_{light}_small.webp",
+  "depth": "{point}_depth.png"
+ },
+ "depthScale": 0.25,
+ "start": 0,
+ "points": [
+  {
+   "id": 0,
+   "pos": [
+    120.2,
+    66.0,
+    4.22
+   ],
+   "yaw": -112.8,
+   "pitch": 1.8,
+   "fov": 66,
+   "floor": 2.6
+  },
+  {
+   "id": 1,
+   "pos": [
+    74.6,
+    78.6,
+    2.787
+   ],
+   "yaw": -153.9,
+   "pitch": 8.7,
+   "fov": 66,
+   "floor": 1.168
+  },
+  {
+   "id": 2,
+   "pos": [
+    68.2,
+    66.6,
+    4.45
+   ],
+   "yaw": -145.9,
+   "pitch": -0.2,
+   "fov": 72,
+   "floor": 2.559
+  },
+  {
+   "id": 3,
+   "pos": [
+    59.941,
+    53.947,
+    4.473
+   ],
+   "yaw": -146.5,
+   "pitch": -0.3,
+   "fov": 70,
+   "floor": 2.847
+  },
+  {
+   "id": 4,
+   "pos": [
+    51.6,
+    42.5,
+    4.45
+   ],
+   "yaw": -146.9,
+   "pitch": -0.2,
+   "fov": 72,
+   "floor": 2.818
+  },
+  {
+   "id": 5,
+   "pos": [
+    2.4,
+    -80.0,
+    3.093
+   ],
+   "yaw": 1.1,
+   "pitch": 18.8,
+   "fov": 74,
+   "floor": 1.457
+  },
+  {
+   "id": 6,
+   "pos": [
+    15.3,
+    -78.5,
+    3.1
+   ],
+   "yaw": -22.0,
+   "pitch": 18.3,
+   "fov": 66,
+   "floor": 1.437
+  },
+  {
+   "id": 7,
+   "pos": [
+    28.3,
+    -76.9,
+    3.142
+   ],
+   "yaw": -38.2,
+   "pitch": 14.1,
+   "fov": 62,
+   "floor": 1.509
+  }
+ ]
+}

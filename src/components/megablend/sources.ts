@@ -1,0 +1,41 @@
+/** What the scenes were built from, credited as their sources ask. */
+const OSM = { text: "Plan adapted from © OpenStreetMap contributors, ODbL 1.0", url: "https://www.openstreetmap.org/copyright" }
+
+export const SOURCES: { place: string; credits: { text: string; url?: string }[] }[] = [
+  { place: "Beiteddine Palace", credits: [OSM, { text: "Terrain: SRTM, NASA, public domain" }] },
+  {
+    place: "Painted Mosque, Tetovo",
+    credits: [
+      OSM,
+      {
+        text: "Terrain Tiles: SRTM courtesy of the U.S. Geological Survey; EU-DEM produced using Copernicus data and information funded by the European Union",
+        url: "https://registry.opendata.aws/terrain-tiles/",
+      },
+    ],
+  },
+  {
+    place: "Great Buddha Hall, Tōdai-ji",
+    credits: [
+      OSM,
+      { text: "Hills adapted from elevation tiles of the Geospatial Information Authority of Japan", url: "https://maps.gsi.go.jp/development/ichiran.html" },
+    ],
+  },
+  {
+    place: "Vianden Castle",
+    credits: [
+      OSM,
+      { text: "Laser survey, building model and aerial pictures: Administration du cadastre et de la topographie, Grand Duchy of Luxembourg, CC0 1.0", url: "https://data.public.lu/" },
+      { text: "Hills across the border: Terrain Tiles, public domain", url: "https://registry.opendata.aws/terrain-tiles/" },
+    ],
+  },
+  {
+    place: "Chapel Bridge, Lucerne",
+    credits: [
+      { text: "Laser survey, building models and aerial picture: © swisstopo", url: "https://www.swisstopo.admin.ch/en/free-geodata-ogd" },
+      OSM,
+      {
+        text: "Mountains: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      },
+    ],
+  },
+]

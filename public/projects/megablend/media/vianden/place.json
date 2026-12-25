@@ -1,0 +1,104 @@
+{
+ "id": "vianden",
+ "name": "Vianden Castle",
+ "country": "Luxembourg",
+ "lights": [
+  {
+   "id": "day",
+   "name": "Day"
+  }
+ ],
+ "files": {
+  "picture": "{point}_{light}.webp",
+  "small": "{point}_{light}_small.webp",
+  "depth": "{point}_depth.png"
+ },
+ "depthScale": 0.25,
+ "start": 0,
+ "points": [
+  {
+   "id": 0,
+   "pos": [
+    -17.0,
+    -223.0,
+    -20.885
+   ],
+   "yaw": 18.1,
+   "pitch": 7.8,
+   "fov": 50,
+   "floor": -22.522
+  },
+  {
+   "id": 1,
+   "pos": [
+    -62.0,
+    80.3,
+    -15.452
+   ],
+   "yaw": 131.9,
+   "pitch": 18.1,
+   "fov": 64,
+   "floor": -17.063
+  },
+  {
+   "id": 2,
+   "pos": [
+    -47.0,
+    79.6,
+    -13.97
+   ],
+   "yaw": 137.1,
+   "pitch": 20.2,
+   "fov": 70,
+   "floor": -15.598
+  },
+  {
+   "id": 3,
+   "pos": [
+    -31.0,
+    65.5,
+    -10.365
+   ],
+   "yaw": 139.0,
+   "pitch": 24.1,
+   "fov": 78,
+   "floor": -12.116
+  },
+  {
+   "id": 4,
+   "pos": [
+    -25.0,
+    53.0,
+    -8.158
+   ],
+   "yaw": 135.0,
+   "pitch": 26.2,
+   "fov": 84,
+   "floor": -9.777
+  },
+  {
+   "id": 5,
+   "pos": [
+    -20.6,
+    41.5,
+    -6.153
+   ],
+   "yaw": 135.7,
+   "pitch": 26.0,
+   "fov": 84,
+   "floor": -7.793
+  },
+  {
+   "id": 6,
+   "pos": [
+    -13.0,
+    26.6,
+    -3.354
+   ],
+   "yaw": 141.2,
+   "pitch": 20.3,
+   "fov": 84,
+   "floor": -4.985
+  }
+ ]
+}

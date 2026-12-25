@@ -1,0 +1,108 @@
+{
+ "id": "sarena",
+ "name": "Painted Mosque, Tetovo",
+ "country": "North Macedonia",
+ "lights": [
+  {
+   "id": "day",
+   "name": "Day"
+  },
+  {
+   "id": "evening",
+   "name": "Evening"
+  }
+ ],
+ "files": {
+  "picture": "{point}_{light}.webp",
+  "small": "{point}_{light}_small.webp",
+  "depth": "{point}_depth.png"
+ },
+ "depthScale": 0.25,
+ "start": 0,
+ "points": [
+  {
+   "id": 0,
+   "pos": [
+    21.081,
+    -17.699,
+    2.737
+   ],
+   "yaw": -48.0,
+   "pitch": 18.5,
+   "fov": 72,
+   "floor": -0.079
+  },
+  {
+   "id": 1,
+   "pos": [
+    9.4,
+    -14.6,
+    1.8
+   ],
+   "yaw": -44.1,
+   "pitch": 15.8,
+   "fov": 84,
+   "floor": 0.032
+  },
+  {
+   "id": 2,
+   "pos": [
+    11.6,
+    -6.0,
+    2.2
+   ],
+   "yaw": -47.7,
+   "pitch": 15.1,
+   "fov": 84,
+   "floor": 0.055
+  },
+  {
+   "id": 3,
+   "pos": [
+    10.7,
+    6.5,
+    1.9
+   ],
+   "yaw": -158.2,
+   "pitch": 11.0,
+   "fov": 74,
+   "floor": 0.047
+  },
+  {
+   "id": 4,
+   "pos": [
+    10.2,
+    13.6,
+    1.6
+   ],
+   "yaw": -153.4,
+   "pitch": 12.2,
+   "fov": 80,
+   "floor": 0.048
+  },
+  {
+   "id": 5,
+   "pos": [
+    0.0,
+    13.6,
+    1.7
+   ],
+   "yaw": 180.0,
+   "pitch": 10.7,
+   "fov": 74,
+   "floor": 0.03
+  },
+  {
+   "id": 6,
+   "pos": [
+    -0.304,
+    21.465,
+    1.195
+   ],
+   "yaw": -178.8,
+   "pitch": 26.9,
+   "fov": 74,
+   "floor": 0.03
+  }
+ ]
+}
