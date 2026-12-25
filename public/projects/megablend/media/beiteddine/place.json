@@ -5,17 +5,28 @@
  "lights": [
   {
    "id": "day",
-   "name": "Day"
+   "name": "Day",
+   "fog": [
+    207,
+    210,
+    212
+   ]
   },
   {
    "id": "evening",
-   "name": "Evening"
+   "name": "Evening",
+   "fog": [
+    184,
+    181,
+    181
+   ]
   }
  ],
  "files": {
   "picture": "{point}_{light}.webp",
   "small": "{point}_{light}_small.webp",
-  "depth": "{point}_depth.png"
+  "depth": "{point}_depth.png",
+  "fine": "{point}_fine.webp"
  },
  "depthScale": 0.25,
  "start": 0,
@@ -92,5 +103,9 @@
    "fov": 58,
    "floor": -0.595
   }
+ ],
+ "depthRange": [
+  1.8,
+  54.0
  ]
 }

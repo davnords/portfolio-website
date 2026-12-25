@@ -15,16 +15,24 @@ export type Point = {
   floor: number
 }
 
-export type Light = { id: string; name: string }
+export type Light = {
+  id: string
+  name: string
+  /** colour of fog in this light, 0 to 255 */
+  fog: [number, number, number]
+}
 
 export type Place = {
   id: string
   name: string
   country: string
   lights: Light[]
-  files: { picture: string; small: string; depth: string }
+  /** depth: 1024 wide, for the meshes and the pointer. fine: 2048 wide, for depth colours and fog, loaded when those are on. */
+  files: { picture: string; small: string; depth: string; fine: string }
   /** depth in metres = depthScale / (16-bit value / 65535), 0 is sky */
   depthScale: number
+  /** ends of the depth palette, metres */
+  depthRange: [number, number]
   start: number
   points: Point[]
 }

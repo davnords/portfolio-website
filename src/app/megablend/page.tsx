@@ -61,7 +61,7 @@ export default function MegablendPage() {
           <SectionHeading
             eyebrow="Explore"
             title="Look around inside the scenes"
-            lead="Pick a place, look in every direction, and walk from point to point. Each point is a 360° render with exact depth, so moving between two of them shows the real parallax."
+            lead="Pick a place, look in every direction, and walk from point to point. Each point is a 360° render with exact depth, so moving between two of them shows the real parallax. Switch to depth, change the lens, or let fog come in."
           />
           <Places />
         </section>
@@ -69,9 +69,9 @@ export default function MegablendPage() {
         {/* ------------------------------------------------- photo and render */}
         <section className="border-t border-border py-16 sm:py-20">
           <SectionHeading
-            eyebrow="Side by side"
+            eyebrow="Compare"
             title="Real photo, rendered scene"
-            lead="Left, a photograph of the place. Right, our Blender scene from the same viewpoint, under its own sky."
+            lead="Drag the divider to go from a photograph to our Blender scene, seen by the same camera under its own sky."
           />
           <Comparison />
         </section>

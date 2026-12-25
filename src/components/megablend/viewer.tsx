@@ -1,13 +1,13 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { ArrowLeftIcon, LoaderCircleIcon, MaximizeIcon, MinimizeIcon, MoonIcon, SunIcon } from "lucide-react"
+import { ArrowLeftIcon, LoaderCircleIcon, MaximizeIcon, MinimizeIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { MEDIA_URL, thumbUrl, type Place, type PlaceCard } from "./config"
-import { PanoEngine } from "./engine"
-
-const PILL = "border border-white/15 bg-black/45 text-white shadow-[0_8px_30px_-12px_rgb(0_0_0/0.5)] backdrop-blur-xl"
+import { Controls, Legend, PILL, ProbeMark, type Settings } from "./controls"
+import { PanoEngine, type View } from "./engine"
+import { metres } from "./lens"
 
 /** One place in the whole window. */
 export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void }) {
@@ -19,7 +19,11 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
   const [error, setError] = useState<string | null>(null)
   const [point, setPoint] = useState<number | null>(null)
   const [busy, setBusy] = useState<number | null>(null)
-  const [light, setLight] = useState<string | null>(null)
+  const [settings, setSettings] = useState<Settings | null>(null)
+  const [view, setView] = useState<View | null>(null)
+  const [panel, setPanel] = useState(false)
+  const first = useRef<View | null>(null)
+  const mark = useRef<HTMLDivElement>(null)
   const [hint, setHint] = useState(true)
   const [touch, setTouch] = useState(false)
   const [full, setFull] = useState(false)
@@ -32,7 +36,7 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
       .then((p: Place) => {
         if (!alive) return
         setPlace(p)
-        setLight(p.lights[0].id)
+        setSettings({ depth: false, fog: 0, look: p.lights[0].id })
       })
       .catch(() => alive && setError("This place could not be loaded."))
     return () => {
@@ -46,6 +50,20 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
     try {
       e = new PanoEngine(host.current, place, {
         onPoint: setPoint,
+        onView: (v) => {
+          first.current ??= v
+          setView(v)
+        },
+        onProbe: (p) => {
+          // every frame while depth is shown: past React
+          const el = mark.current
+          if (!el) return
+          el.hidden = !p
+          if (!p) return
+          el.style.transform = `translate(${p.x}px, ${p.y}px)`
+          el.dataset.centre = String(p.centre)
+          el.lastElementChild!.textContent = p.metres === null ? "sky" : metres(p.metres)
+        },
         onReady: () => setReady(true),
         onBusy: setBusy,
         onInteract: () => setHint(false),
@@ -83,10 +101,42 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
     }
   }, [onClose])
 
-  const change = useCallback((id: string) => {
-    setLight(id)
-    void engine.current?.setLight(id)
+  const depth = useCallback((on: boolean) => {
+    setSettings((s) => s && { ...s, depth: on })
+    engine.current?.setDepth(on)
   }, [])
+  const fog = useCallback((value: number) => {
+    setSettings((s) => s && { ...s, fog: value })
+    engine.current?.setFog(value)
+  }, [])
+  const look = useCallback((id: string) => {
+    setSettings((s) => s && { ...s, look: id })
+    void engine.current?.setLight(id).then((ok) => {
+      if (!ok) setSettings((s) => s && { ...s, look: engine.current?.shownLight ?? s.look })
+    })
+  }, [])
+  const reset = useCallback(() => {
+    if (!place) return
+    const start = place.lights[0].id
+    engine.current?.reset()
+    setSettings({ depth: false, fog: 0, look: start })
+    void engine.current?.setLight(start)
+  }, [place])
+
+  // D switches between image and depth, R resets
+  const shown = settings?.depth ?? false
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+      if (e.key === "d") depth(!shown)
+      else if (e.key === "r") reset()
+    }
+    window.addEventListener("keydown", key)
+    return () => window.removeEventListener("keydown", key)
+  }, [depth, reset, shown])
+
+  const untouched =
+    !!place && !!settings && !!view && !settings.depth && settings.fog === 0 && settings.look === place.lights[0].id && view.lens === "normal" && Math.abs(view.mm - (first.current?.mm ?? view.mm)) < 0.05
 
   return (
     <div ref={root} role="dialog" aria-modal="true" aria-label={card.name} className="fixed inset-0 z-50 overflow-hidden bg-neutral-950 text-white">
@@ -115,29 +165,6 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          {place && place.lights.length > 1 && (
-            <div role="group" aria-label="Light" className={cn("pointer-events-auto flex rounded-full p-1", PILL)}>
-              {place.lights.map((l) => {
-                const Icon = l.id === "day" ? SunIcon : MoonIcon
-                return (
-                  <button
-                    key={l.id}
-                    type="button"
-                    aria-pressed={light === l.id}
-                    aria-label={l.name}
-                    onClick={() => change(l.id)}
-                    className={cn(
-                      "flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors",
-                      light === l.id ? "bg-white text-neutral-950" : "text-white/75 hover:text-white",
-                    )}
-                  >
-                    <Icon className="h-4 w-4" />
-                    <span className="hidden sm:inline">{l.name}</span>
-                  </button>
-                )
-              })}
-            </div>
-          )}
           {canFull && (
             <button
               type="button"
@@ -155,7 +182,11 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
         {touch ? "Drag to look, pinch to zoom, tap a ring to walk there" : "Drag to look, scroll to zoom, click a ring to walk there"}
       </p>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-5">
+      <ProbeMark mark={mark} />
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-5">
+        {place && settings?.depth && !panel && <Legend range={place.depthRange} />}
+        <div className="flex flex-col items-center gap-2 lg:flex-row lg:gap-3">
         {place && (
           <nav aria-label="Standing points" className={cn("pointer-events-auto flex rounded-full p-1", PILL)}>
             {place.points.map((p, i) => (
@@ -175,6 +206,22 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
             ))}
           </nav>
         )}
+        {place && settings && view && (
+          <Controls
+            place={place}
+            settings={settings}
+            view={view}
+            untouched={untouched}
+            onDepth={depth}
+            onLook={look}
+            onLens={(l) => engine.current?.setLens(l)}
+            onFocal={(mm) => engine.current?.setFocal(mm)}
+            onFog={fog}
+            onReset={reset}
+            onPanel={setPanel}
+          />
+        )}
+        </div>
       </div>
     </div>
   )

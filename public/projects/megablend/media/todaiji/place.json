@@ -5,13 +5,19 @@
  "lights": [
   {
    "id": "day",
-   "name": "Day"
+   "name": "Day",
+   "fog": [
+    208,
+    213,
+    221
+   ]
   }
  ],
  "files": {
   "picture": "{point}_{light}.webp",
   "small": "{point}_{light}_small.webp",
-  "depth": "{point}_depth.png"
+  "depth": "{point}_depth.png",
+  "fine": "{point}_fine.webp"
  },
  "depthScale": 0.25,
  "start": 0,
@@ -100,5 +106,9 @@
    "fov": 58,
    "floor": -0.099
   }
+ ],
+ "depthRange": [
+  1.8,
+  320.0
  ]
 }

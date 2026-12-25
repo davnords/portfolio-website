@@ -1,6 +1,7 @@
 import * as THREE from "three"
 
 import { MEDIA_URL, type Place, type Point } from "./config"
+import { angleAt, DIAGONAL, LENS_GLSL, LENSES, LONGEST, paletteBytes, radiusAt, SHORTEST, SKY_GREY, visibility, type LensId } from "./lens"
 
 /*
  * Looks around in 360° pictures and glides between them.
@@ -9,6 +10,9 @@ import { MEDIA_URL, type Place, type Point } from "./config"
  * ends are draped over spheres pushed out to the measured distance, each is drawn from the moving camera, and the two are
  * cross-faded. Triangles stretched over a depth jump are left out; the other picture shows through there, and the
  * undistorted sphere fills what neither end has seen.
+ *
+ * Lens, fog and the depth colours are applied while drawing, from the same pictures and depth maps. During a glide fog and
+ * depth colours use the distance from the moving camera.
  *
  * World axes here are those of the data: x east, y north, z up. A picture's centre looks north, its right quarter east.
  */
@@ -27,24 +31,82 @@ const QUAD = /* glsl */ `
   void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
 `
 
+/** Fog, or depth as colour, for a surface at 1 / `near` metres along `d` (world axes, unit). near = 0 is sky. */
+const FINISH_GLSL = /* glsl */ `
+  uniform bool showDepth;
+  uniform sampler2D palette;
+  uniform vec2 depthLog; // log of the near end, 1 / log(far / near)
+  uniform float fog;     // extinction per metre at eye height
+  vec3 finish(vec3 c, float near, vec3 d, vec3 tint) {
+    if (showDepth) {
+      if (near <= 0.0) return vec3(${(SKY_GREY / 255).toFixed(3)});
+      return texture2D(palette, vec2(clamp((-log(near) - depthLog.x) * depthLog.y, 0.002, 0.998), 0.5)).rgb;
+    }
+    if (fog <= 0.0) return c;
+    // thinner with height (scale 45 m), so that the sky overhead stays lighter
+    float far = near > 0.0 ? 1.0 / near : 20000.0;
+    float rise = max(d.z * far / 45.0, -0.8);
+    float thick = fog * far * (abs(rise) < 1e-3 ? 1.0 : (1.0 - exp(-rise)) / rise);
+    return mix(tint, c, exp(-thick));
+  }
+`
+
 const COMPOSE = /* glsl */ `
   precision highp float;
   varying vec2 vUv;
-  uniform sampler2D panoA, panoB, viewA, viewB;
-  uniform vec3 right, up, ahead;
-  uniform vec2 tanHalf;
-  uniform float mixB, turnB;
-  uniform bool moving;
+  uniform sampler2D panoA, panoB, depthA, depthB, viewA, viewB;
+  uniform vec3 right, up, ahead, tintA, tintB;
+  uniform float mixB, turnB, depthScale;
+  uniform bool moving, hasA, hasB;
   const float PI = 3.141592653589793;
-  vec3 pano(sampler2D tex, vec3 d, float turn) {
-    float u = (atan(d.x, d.y) + turn) / (2.0 * PI) + 0.5;
-    return texture2D(tex, vec2(fract(u), acos(clamp(d.z, -1.0, 1.0)) / PI)).rgb;
+  ${LENS_GLSL.replace("projectionMatrix * vec4(v, 1.0)", "vec4(v, 1.0)")}
+  ${FINISH_GLSL}
+  /** Catmull-Rom from five bilinear reads: less blur than bilinear when one picture pixel covers several on the screen. */
+  vec3 sharp(sampler2D tex, vec2 uv) {
+    vec2 size = vec2(textureSize(tex, 0));
+    vec2 at = uv * size, mid = floor(at - 0.5) + 0.5, f = at - mid;
+    vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f)), w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+    vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f)), w3 = f * f * (-0.5 + 0.5 * f), w = w1 + w2;
+    vec2 a = (mid - 1.0) / size, b = (mid + w2 / w) / size, c = (mid + 2.0) / size;
+    vec4 s = vec4(texture2D(tex, b).rgb, 1.0) * w.x * w.y;
+    s += vec4(texture2D(tex, vec2(b.x, a.y)).rgb, 1.0) * w.x * w0.y + vec4(texture2D(tex, vec2(b.x, c.y)).rgb, 1.0) * w.x * w3.y;
+    s += vec4(texture2D(tex, vec2(a.x, b.y)).rgb, 1.0) * w0.x * w.y + vec4(texture2D(tex, vec2(c.x, b.y)).rgb, 1.0) * w3.x * w.y;
+    return clamp(s.rgb / s.a, 0.0, 1.0);
+  }
+  /**
+   * 1 / metres. Of the four depth pixels around, take the one whose picture colour is most like the colour here, which puts
+   * the edge where the picture has it, and average only with those on the same surface: never across a jump in depth.
+   */
+  float nearness(sampler2D depth, sampler2D tex, vec2 uv, vec3 here) {
+    vec2 depthSize = vec2(textureSize(depth, 0));
+    vec2 at = uv * depthSize - 0.5, base = floor(at), f = at - base;
+    vec4 q, w;
+    float best = -1.0, pick = 0.0;
+    for (int i = 0; i < 4; i++) {
+      vec2 o = vec2(float(i % 2), float(i / 2));
+      vec2 spot = (base + o + 0.5) / depthSize;
+      vec4 raw = texture2D(depth, spot);
+      q[i] = (raw.r * 65280.0 + raw.g * 255.0) / 65535.0 / depthScale;
+      vec2 k = mix(1.0 - f, f, o);
+      w[i] = k.x * k.y + 1e-4;
+      vec3 e = texture2D(tex, spot).rgb - here;
+      float score = (w[i] + 0.08) * exp(-18.0 * dot(e, e));
+      if (score > best) { best = score; pick = q[i]; }
+    }
+    vec4 same = w * step(abs(q - pick), vec4(pick > 0.0 ? 1.25 * PI / depthSize.y + 0.06 * pick : 0.0));
+    return dot(q, same) / (same.x + same.y + same.z + same.w);
+  }
+  vec3 pano(sampler2D tex, sampler2D depth, bool has, vec3 d, float turn, vec3 tint) {
+    vec2 uv = vec2(fract((atan(d.x, d.y) + turn) / (2.0 * PI) + 0.5), acos(clamp(d.z, -1.0, 1.0)) / PI);
+    vec3 c = sharp(tex, uv);
+    if (!has || (!showDepth && fog <= 0.0)) return c;
+    return finish(c, nearness(depth, tex, uv, c), d, tint);
   }
   void main() {
-    vec2 p = (vUv * 2.0 - 1.0) * tanHalf;
-    vec3 d = normalize(ahead + p.x * right + p.y * up);
-    vec3 c = pano(panoA, d, 0.0);
-    if (mixB > 0.0) c = mix(c, pano(panoB, d, turnB), mixB);
+    vec3 r = rayAt((vUv * 2.0 - 1.0) * span);
+    vec3 d = normalize(r.x * right + r.y * up + r.z * ahead);
+    vec3 c = pano(panoA, depthA, hasA, d, 0.0, tintA);
+    if (mixB > 0.0) c = mix(c, pano(panoB, depthB, hasB, d, turnB, tintB), mixB);
     if (moving) {
       vec4 a = texture2D(viewA, vUv), b = texture2D(viewB, vUv);
       // colours arrive multiplied by coverage at the antialiased edges
@@ -56,14 +118,36 @@ const COMPOSE = /* glsl */ `
 `
 
 const MESH_VERTEX = /* glsl */ `
+  ${LENS_GLSL}
   varying vec2 vUv;
-  void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+  varying vec3 vRay;
+  void main() {
+    vUv = uv;
+    vRay = (modelMatrix * vec4(position, 1.0)).xyz - cameraPosition;
+    gl_Position = through((modelViewMatrix * vec4(position, 1.0)).xyz);
+  }
 `
 const MESH_FRAGMENT = /* glsl */ `
   precision highp float;
   varying vec2 vUv;
+  varying vec3 vRay;
   uniform sampler2D map;
-  void main() { gl_FragColor = vec4(texture2D(map, vUv).rgb, 1.0); }
+  uniform vec3 tint;
+  ${FINISH_GLSL}
+  void main() {
+    float far = length(vRay);
+    gl_FragColor = vec4(finish(texture2D(map, vUv).rgb, far > ${(SKY * 0.75).toFixed(1)} ? 0.0 : 1.0 / far, vRay / far, tint), 1.0);
+  }
+`
+const RING_VERTEX = /* glsl */ `
+  ${LENS_GLSL}
+  void main() { gl_Position = through((modelViewMatrix * vec4(position, 1.0)).xyz); }
+`
+const RING_FRAGMENT = /* glsl */ `
+  precision highp float;
+  uniform vec3 color;
+  uniform float opacity;
+  void main() { gl_FragColor = vec4(color, opacity); }
 `
 
 type Entry = {
@@ -72,6 +156,8 @@ type Entry = {
   mesh?: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>
   /** distance per depth pixel, metres */
   depth?: { w: number; h: number; range: Float32Array }
+  /** fine depth as it came: 1 / metres in the two bytes red and green */
+  fine?: THREE.Texture
   jobs: Map<string, Promise<void>>
 }
 
@@ -88,7 +174,13 @@ type Move = {
 
 export type Marker = { id: number; x: number; y: number; hidden: boolean }
 
+export type View = { lens: LensId; mm: number; /** degrees across the view */ across: number }
+/** Distance under the pointer, or in the middle of the view on a touch screen. metres = null: sky or unknown. */
+export type Probe = { x: number; y: number; metres: number | null; centre: boolean }
+
 export type EngineEvents = {
+  onView: (view: View) => void
+  onProbe: (probe: Probe | null) => void
   onPoint: (id: number) => void
   onReady: () => void
   onBusy: (id: number | null) => void
@@ -108,10 +200,27 @@ export class PanoEngine {
   private blank = new THREE.DataTexture(new Uint8Array([12, 12, 12, 255]), 1, 1)
   private move: Move | null = null
   private current: number
+  /** the look on screen, and the one asked for */
   private light: string
+  private wish: string
   private yaw: number
   private pitch: number
-  private zoom = 1
+  private lens: LensId = "normal"
+  private mm: Record<LensId, number>
+  private home: Record<LensId, number>
+  private showDepth = false
+  private fog = 0
+  private pointer: { x: number; y: number } | null = null
+  private probed = false
+  /** Values every material reads: one object each, so that setting them once is enough. */
+  private shared = {
+    lens: { value: 0 },
+    span: { value: new THREE.Vector2(1, 1) },
+    showDepth: { value: false },
+    fog: { value: 0 },
+    palette: { value: new THREE.DataTexture(paletteBytes(), 256, 1) },
+    depthLog: { value: new THREE.Vector2() },
+  }
   private spin = { yaw: 0, pitch: 0 }
   private pointers = new Map<number, { x: number; y: number }>()
   private pinch = 0
@@ -147,6 +256,12 @@ export class PanoEngine {
     host.appendChild(canvas)
     this.blank.needsUpdate = true
 
+    const palette = this.shared.palette.value
+    palette.minFilter = palette.magFilter = THREE.LinearFilter
+    palette.needsUpdate = true
+    const [near, far] = place.depthRange
+    this.shared.depthLog.value.set(Math.log(near), 1 / Math.log(far / near))
+
     this.targets = [0, 1].map(() => new THREE.WebGLRenderTarget(4, 4, { samples: this.small ? 0 : 4 }))
     this.quad = new THREE.Mesh(
       new THREE.PlaneGeometry(2, 2),
@@ -163,7 +278,14 @@ export class PanoEngine {
           right: { value: new THREE.Vector3() },
           up: { value: new THREE.Vector3() },
           ahead: { value: new THREE.Vector3() },
-          tanHalf: { value: new THREE.Vector2() },
+          ...this.shared,
+          depthA: { value: this.blank },
+          depthB: { value: this.blank },
+          depthScale: { value: place.depthScale },
+          hasA: { value: false },
+          hasB: { value: false },
+          tintA: { value: new THREE.Vector3() },
+          tintB: { value: new THREE.Vector3() },
           mixB: { value: 0 },
           turnB: { value: 0 },
           moving: { value: false },
@@ -174,11 +296,13 @@ export class PanoEngine {
 
     const start = place.points.find((p) => p.id === place.start) ?? place.points[0]
     this.current = start.id
-    this.light = place.lights[0].id
+    this.light = this.wish = place.lights[0].id
     this.yaw = start.yaw
     this.pitch = clamp(start.pitch, -20, 20)
     // open with the framing of the place's main view
-    this.zoom = clamp(Math.tan(38 * DEG) / Math.tan((start.fov / 2) * DEG), 1, this.small ? 1.2 : 1.6)
+    const main = clamp(DIAGONAL / 2.36 / Math.tan((start.fov / 2) * DEG), this.small ? 26 : 23.5, this.small ? 32 : 38)
+    this.home = Object.fromEntries(LENSES.map((l) => [l.id, l.mm ?? main])) as Record<LensId, number>
+    this.mm = { ...this.home }
     this.camera.up.set(0, 0, 1)
     this.buildRings()
 
@@ -209,6 +333,7 @@ export class PanoEngine {
     this.quad.geometry.dispose()
     this.quad.material.dispose()
     this.blank.dispose()
+    this.shared.palette.value.dispose()
     this.rings.traverse((o) => {
       if (o instanceof THREE.Mesh) {
         o.geometry.dispose()
@@ -221,6 +346,10 @@ export class PanoEngine {
   }
 
   /* ---------------------------------------------------------------- loading */
+
+  get shownLight() {
+    return this.light
+  }
 
   private point(id: number) {
     return this.place.points.find((p) => p.id === id)!
@@ -258,21 +387,36 @@ export class PanoEngine {
     return p
   }
 
+  private loadFine(id: number) {
+    const e = this.entry(id)
+    return this.once(e, "fine", async () => {
+      const image = await this.bitmap(this.url(this.place.files.fine, id))
+      if (this.dead || this.entries.get(id) !== e) return image.close()
+      // nearest pixel only: the two bytes of a value must not be averaged
+      e.fine = this.texture(image, THREE.NearestFilter)
+      this.dirty = true
+    })
+  }
+
+  private texture(image: ImageBitmap, filter: THREE.MagnificationTextureFilter) {
+    const t = new THREE.Texture(image)
+    t.flipY = false
+    t.generateMipmaps = false
+    t.minFilter = t.magFilter = filter
+    t.wrapS = THREE.RepeatWrapping
+    t.needsUpdate = true
+    t.onUpdate = () => image.close()
+    this.renderer.initTexture(t)
+    return t
+  }
+
   private loadPicture(id: number, light: string, size: "small" | "full") {
     const e = this.entry(id)
     return this.once(e, `${size} ${light}`, async () => {
       const image = await this.bitmap(this.url(size === "small" ? this.place.files.small : this.place.files.picture, id, light))
       if (this.dead || this.entries.get(id) !== e) return image.close()
-      const t = new THREE.Texture(image)
-      t.flipY = false
-      t.generateMipmaps = false
-      t.minFilter = t.magFilter = THREE.LinearFilter
-      t.wrapS = THREE.RepeatWrapping
-      t.needsUpdate = true
-      t.onUpdate = () => image.close()
-      this.renderer.initTexture(t)
       const slot = e.textures.get(light) ?? {}
-      slot[size] = t
+      slot[size] = this.texture(image, THREE.LinearFilter)
       e.textures.set(light, slot)
       this.dirty = true
     })
@@ -302,7 +446,7 @@ export class PanoEngine {
         new THREE.ShaderMaterial({
           vertexShader: MESH_VERTEX,
           fragmentShader: MESH_FRAGMENT,
-          uniforms: { map: { value: this.blank } },
+          uniforms: { ...this.shared, map: { value: this.blank }, tint: { value: new THREE.Vector3() } },
           side: THREE.DoubleSide,
         }),
       )
@@ -320,6 +464,7 @@ export class PanoEngine {
       t.small?.dispose()
       t.full?.dispose()
     })
+    e.fine?.dispose()
     e.mesh?.geometry.dispose()
     e.mesh?.material.dispose()
     this.entries.delete(id)
@@ -366,6 +511,7 @@ export class PanoEngine {
       }),
     )
     await this.loadPicture(here, light, "full")
+    if (this.deep) await this.loadFine(here)
     await this.loadDepth(here)
     for (const p of near) {
       if (!stay()) return
@@ -374,10 +520,6 @@ export class PanoEngine {
     for (const id of full) {
       if (!stay()) return
       await this.loadPicture(id, light, "full")
-    }
-    for (const l of this.place.lights) {
-      if (!stay()) return
-      await this.loadPicture(here, l.id, "small")
     }
   }
 
@@ -398,7 +540,8 @@ export class PanoEngine {
     try {
       await Promise.all([
         this.loadPicture(id, this.light, "small"),
-        ...(glide ? [this.loadDepth(id), this.loadDepth(this.current)] : []),
+        ...(glide || this.deep ? [this.loadDepth(id), this.loadDepth(this.current)] : []),
+        ...(this.deep ? [this.loadFine(id)] : []),
         // the sharp picture too, if it comes quickly
         Promise.race([this.loadPicture(id, this.light, "full"), new Promise((r) => setTimeout(r, 1500))]),
       ])
@@ -423,19 +566,63 @@ export class PanoEngine {
     this.events.onPoint(id)
   }
 
-  async setLight(light: string) {
-    if (light === this.light) return
-    const before = this.light
+  /** Fades to another look once its picture is here. Resolves to false if it could not be loaded. */
+  async setLight(light: string): Promise<boolean> {
+    this.wish = light
     const here = this.current
-    this.light = light
+    if (light === this.light || this.move || this.wanted !== null) return true // after a move, finish() comes back to it
     try {
       await this.loadPicture(here, light, "small")
       await Promise.race([this.loadPicture(here, light, "full"), new Promise((r) => setTimeout(r, 1200))])
     } catch (err) {
-      return this.quiet(err)
+      if (this.wish === light) this.wish = this.light
+      this.quiet(err)
+      return this.dead
     }
-    if (this.dead || this.light !== light || this.move || this.current !== here) return
-    this.move = { from: here, to: here, fromLight: before, start: performance.now(), duration: 900, glide: false, turn: 0, pitch: this.pitch }
+    if (this.dead || this.wish !== light || this.move || this.wanted !== null || this.current !== here) return true
+    this.move = { from: here, to: here, fromLight: this.light, start: performance.now(), duration: this.calm ? 1 : 900, glide: false, turn: 0, pitch: this.pitch }
+    this.light = light
+    return true
+  }
+
+  /* ---------------------------------------------------------------- settings: kept from point to point */
+
+  setLens(lens: LensId) {
+    this.lens = lens
+    this.optics()
+  }
+
+  setFocal(mm: number) {
+    this.mm[this.lens] = clamp(mm, SHORTEST, LONGEST)
+    this.optics()
+  }
+
+  setDepth(on: boolean) {
+    this.showDepth = on
+    this.needDepth()
+  }
+
+  /** 0 none to 1 thick */
+  setFog(fog: number) {
+    this.fog = fog
+    this.needDepth()
+  }
+
+  reset() {
+    this.mm = { ...this.home }
+    this.showDepth = false
+    this.fog = 0
+    this.setLens("normal")
+  }
+
+  private needDepth() {
+    this.dirty = true
+    if (this.deep && !this.move) Promise.all([this.loadFine(this.current), this.loadDepth(this.current)]).catch(this.quiet)
+  }
+
+  /** The drawing needs distances. */
+  private get deep() {
+    return this.showDepth || this.fog > 0
   }
 
   /** Freeze a glide part of the way (for checking pictures of it). */
@@ -449,6 +636,7 @@ export class PanoEngine {
     this.wanted = null
     this.dirty = true
     this.settle().catch(this.quiet)
+    if (this.wish !== this.light) void this.setLight(this.wish)
   }
 
   /* ---------------------------------------------------------------- input */
@@ -459,7 +647,7 @@ export class PanoEngine {
   }
 
   private get degreesPerPixel() {
-    return this.camera.fov / this.host.clientHeight
+    return 1 / DEG / this.focalPixels
   }
 
   private look(dYaw: number, dPitch: number) {
@@ -477,6 +665,8 @@ export class PanoEngine {
   }
 
   private moved = (e: PointerEvent) => {
+    this.pointer = { x: e.clientX, y: e.clientY }
+    if (this.showDepth) this.dirty = true
     const p = this.pointers.get(e.pointerId)
     if (!p) return this.setHover(this.hit(e.clientX, e.clientY))
     const dx = e.clientX - p.x
@@ -513,7 +703,11 @@ export class PanoEngine {
     } else if (this.calm) this.spin.yaw = this.spin.pitch = 0
   }
 
-  private leave = () => this.setHover(null)
+  private leave = () => {
+    this.pointer = null
+    this.dirty = true
+    this.setHover(null)
+  }
 
   private wheel = (e: WheelEvent) => {
     e.preventDefault()
@@ -522,8 +716,7 @@ export class PanoEngine {
   }
 
   private zoomBy(f: number) {
-    this.zoom = clamp(this.zoom * f, 0.75, 3)
-    this.lens()
+    this.setFocal(this.mm[this.lens] * f)
   }
 
   private key = (e: KeyboardEvent) => {
@@ -550,7 +743,15 @@ export class PanoEngine {
     for (const p of this.place.points) {
       const g = new THREE.Group()
       const material = (opacity: number, color = 0xffffff) =>
-        new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, depthWrite: false, side: THREE.DoubleSide })
+        new THREE.ShaderMaterial({
+          vertexShader: RING_VERTEX,
+          fragmentShader: RING_FRAGMENT,
+          uniforms: { ...this.shared, color: { value: new THREE.Color(color) }, opacity: { value: opacity } },
+          transparent: true,
+          depthTest: false,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        })
       const shade = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.52, 64), material(0.28, 0x000000))
       const ring = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.47, 64), material(0.95))
       const dot = new THREE.Mesh(new THREE.CircleGeometry(0.34, 48), material(0.18))
@@ -558,6 +759,7 @@ export class PanoEngine {
       dot.renderOrder = 2
       ring.renderOrder = 3
       g.add(shade, dot, ring)
+      g.children.forEach((o) => (o.frustumCulled = false))
       g.position.set(p.pos[0], p.pos[1], p.floor + 0.02)
       g.userData.id = p.id
       this.rings.add(g)
@@ -591,28 +793,25 @@ export class PanoEngine {
       const side = this.side.set(p.pos[1] - eye.y, eye.x - p.pos[0], 0).normalize()
       g.quaternion.setFromAxisAngle(side, Math.max(0, 13 * DEG - down))
       const fade = this.covered(p) ? 0.4 : 1
-      const [shade, dot, ring] = g.children as THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[]
-      shade.material.opacity = 0.3 * fade
-      dot.material.opacity = (hot ? 0.5 : 0.18) * fade
-      ring.material.opacity = 0.95 * fade
+      const [shade, dot, ring] = g.children as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[]
+      shade.material.uniforms.opacity.value = 0.3 * fade
+      dot.material.uniforms.opacity.value = (hot ? 0.5 : 0.18) * fade
+      ring.material.uniforms.opacity.value = 0.95 * fade
     }
   }
 
   private hit(clientX: number, clientY: number) {
     if (this.move) return null
     const box = this.host.getBoundingClientRect()
-    const v = new THREE.Vector3()
     let best: number | null = null
     let score = this.small ? 34 : 26
     for (const g of this.rings.children) {
       if (!g.visible) continue
-      v.copy(g.position).project(this.camera)
-      if (v.z > 1) continue
-      const x = ((v.x + 1) / 2) * box.width + box.left
-      const y = ((1 - v.y) / 2) * box.height + box.top
-      const e = this.camera.position.distanceTo(g.position)
-      const size = (g.scale.x * 0.5 * box.height) / (2 * Math.tan((this.camera.fov * DEG) / 2) * e)
-      const d = Math.max(0, Math.abs(clientX - x) - size) + Math.max(0, Math.abs(clientY - y) - size * 0.4)
+      const at = this.toScreen(g.position)
+      const edge = this.toScreen(this.side.copy(this.camera.position).sub(g.position).cross(this.camera.up).setLength(0.5 * g.scale.x).add(g.position))
+      if (!at || !edge) continue
+      const size = Math.hypot(edge.x - at.x, edge.y - at.y)
+      const d = Math.max(0, Math.abs(clientX - box.left - at.x) - size) + Math.max(0, Math.abs(clientY - box.top - at.y) - size * 0.4)
       if (d < score) {
         score = d
         best = g.userData.id
@@ -631,17 +830,88 @@ export class PanoEngine {
     const k = this.small ? 0.75 : 1
     this.targets.forEach((t) => t.setSize(Math.round(size.x * k), Math.round(size.y * k)))
     this.camera.aspect = w / h
-    this.lens()
+    this.optics()
     this.draw()
   }
 
-  /** About 76° across on a wide screen; on an upright phone the height decides. */
-  private lens() {
-    const aspect = this.camera.aspect
-    const tall = 2 * Math.atan(Math.tan(38 * DEG) / Math.max(aspect, 0.95)) / DEG
-    this.camera.fov = 2 * Math.atan(Math.tan((Math.min(tall, 72) / 2) * DEG) / this.zoom) / DEG
+  private get focalPixels() {
+    return (this.mm[this.lens] * Math.hypot(this.host.clientWidth, this.host.clientHeight)) / DIAGONAL
+  }
+
+  private optics() {
+    const f = Math.max(1, this.focalPixels)
+    const span = this.shared.span.value.set(this.host.clientWidth / 2 / f, this.host.clientHeight / 2 / f)
+    this.shared.lens.value = LENSES.findIndex((l) => l.id === this.lens)
+    this.camera.fov = (2 * Math.atan(span.y)) / DEG
     this.camera.updateProjectionMatrix()
     this.dirty = true
+    this.events.onView({ lens: this.lens, mm: this.mm[this.lens], across: Math.min(360, (2 * angleAt(this.lens, span.x)) / DEG) })
+  }
+
+  /** Where the lens puts a point of the world, in pixels from the top left. Null: not in front of it. */
+  private toScreen(p: THREE.Vector3) {
+    const v = p.clone().applyMatrix4(this.camera.matrixWorldInverse)
+    const side = Math.hypot(v.x, v.y)
+    const r = radiusAt(this.lens, Math.atan2(side, -v.z)) * this.focalPixels
+    if (!Number.isFinite(r)) return null
+    const k = side > 1e-6 ? r / side : 0
+    return { x: this.host.clientWidth / 2 + v.x * k, y: this.host.clientHeight / 2 - v.y * k }
+  }
+
+  /** The reverse: direction in the world seen at a pixel. */
+  private toRay(x: number, y: number) {
+    const px = (x - this.host.clientWidth / 2) / this.focalPixels
+    const py = (this.host.clientHeight / 2 - y) / this.focalPixels
+    const r = Math.hypot(px, py)
+    const t = angleAt(this.lens, r)
+    const k = r > 1e-6 ? Math.sin(t) / r : 0
+    return new THREE.Vector3(px * k, py * k, -Math.cos(t)).transformDirection(this.camera.matrixWorld)
+  }
+
+  /** Distance from the camera along a ray. During a glide: the first place where the ray passes behind the depth map of an end. */
+  private measure(ray: THREE.Vector3) {
+    const m = this.move
+    const e = this.entries.get(m && (this.hold ?? (performance.now() - m.start) / m.duration) > 0.5 ? m.to : (m?.from ?? this.current))
+    if (!e?.depth) return null
+    const { w, h, range } = e.depth
+    const read = (v: THREE.Vector3) => {
+      const col = Math.floor((Math.atan2(v.x, v.y) / (2 * Math.PI) + 0.5) * w) % w
+      return range[clamp(Math.floor((Math.acos(clamp(v.z / v.length(), -1, 1)) / Math.PI) * h), 0, h - 1) * w + col]
+    }
+    const offset = this.camera.position.clone().sub(new THREE.Vector3(...e.point.pos))
+    if (offset.length() < 1e-3) {
+      const d = read(ray)
+      return d < SKY ? d : null
+    }
+    const behind = (d: number) => {
+      const v = offset.clone().addScaledVector(ray, d)
+      return v.length() >= read(v)
+    }
+    for (let a = 0.3, b = 0.3; b < SKY; a = b) {
+      b *= 1.04
+      if (!behind(b)) continue
+      for (let i = 0; i < 6; i++) {
+        const c = (a + b) / 2
+        if (behind(c)) b = c
+        else a = c
+      }
+      return b
+    }
+    return null
+  }
+
+  private probe() {
+    if (!this.showDepth) {
+      if (this.probed) this.events.onProbe(null)
+      this.probed = false
+      return
+    }
+    const box = this.host.getBoundingClientRect()
+    const centre = this.small || !this.pointer
+    const x = centre ? box.width / 2 : this.pointer!.x - box.left
+    const y = centre ? box.height / 2 : this.pointer!.y - box.top
+    this.probed = true
+    this.events.onProbe({ x, y, metres: this.measure(this.toRay(x, y)), centre })
   }
 
   private picture(id: number, light: string) {
@@ -685,13 +955,21 @@ export class PanoEngine {
     u.up.value.crossVectors(u.right.value, u.ahead.value)
     this.camera.lookAt(u.ahead.value.clone().add(this.camera.position))
     this.camera.updateMatrixWorld()
-    const v = Math.tan((this.camera.fov * DEG) / 2)
-    u.tanHalf.value.set(v * this.camera.aspect, v)
 
     u.panoA.value = this.picture(m ? m.from : this.current, m ? m.fromLight : this.light)
     u.panoB.value = m ? this.picture(m.to, this.light) : this.blank
     u.mixB.value = m ? (m.glide ? smooth(clamp((t - 0.12) / 0.76, 0, 1)) : smooth(t)) : 0
     u.turnB.value = m ? m.turn * DEG : 0
+    const tint = (light: string) => this.place.lights.find((l) => l.id === light)!.fog.map((c) => c / 255) as [number, number, number]
+    u.tintA.value.set(...tint(m ? m.fromLight : this.light))
+    u.tintB.value.set(...tint(this.light))
+    const depths = [this.entries.get(m ? m.from : this.current)?.fine, m ? this.entries.get(m.to)?.fine : undefined]
+    u.hasA.value = !!depths[0]
+    u.hasB.value = !!depths[1]
+    u.depthA.value = depths[0] ?? this.blank
+    u.depthB.value = depths[1] ?? this.blank
+    this.shared.showDepth.value = this.showDepth
+    this.shared.fog.value = this.fog > 0 ? 3.9 / visibility(this.fog) : 0
     u.moving.value = false
     if (m?.glide) {
       const ends = [this.entries.get(m.from)?.mesh, this.entries.get(m.to)?.mesh]
@@ -699,6 +977,7 @@ export class PanoEngine {
       if (ends[0] && ends[1]) {
         ends.forEach((mesh, k) => {
           mesh!.material.uniforms.map.value = pictures[k]
+          mesh!.material.uniforms.tint.value.copy(k ? u.tintB.value : u.tintA.value)
           this.renderer.setRenderTarget(this.targets[k])
           this.renderer.clear()
           this.renderer.render(mesh!, this.camera)
@@ -711,6 +990,7 @@ export class PanoEngine {
     this.renderer.render(this.quad, this.flat)
     this.placeRings()
     this.renderer.render(this.rings, this.camera)
+    this.probe()
   }
 }
 
@@ -745,7 +1025,8 @@ function drape(depth: { w: number; h: number; range: Float32Array }, step: numbe
   const add = (a: number, b: number, c: number) => {
     const lo = Math.min(near[a], near[b], near[c])
     const hi = Math.max(near[a], near[b], near[c])
-    if (hi - lo > cell && hi > 1.06 * lo) return
+    // anything against the sky is a jump too, however far away it is
+    if ((hi - lo > cell && hi > 1.06 * lo) || (lo < 1.01 / SKY && hi > 1.3 * lo)) return
     index[n++] = a
     index[n++] = b
     index[n++] = c
