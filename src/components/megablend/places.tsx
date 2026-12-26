@@ -67,6 +67,7 @@ export function Places() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- may be served from separate file hosting */}
                 <img
+                  loading="lazy"
                   src={thumbUrl(p.id)}
                   alt={`${p.name}, ${p.country}, rendered`}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"

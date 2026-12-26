@@ -1,10 +1,10 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { GlobeIcon, LayoutGridIcon, MinusIcon, PaletteIcon, PlusIcon, RotateCcwIcon, SearchIcon, ShuffleIcon, XIcon } from "lucide-react"
+import { ChevronDownIcon, GlobeIcon, LayoutGridIcon, MinusIcon, PaletteIcon, PlusIcon, RotateCcwIcon, SearchIcon, ShuffleIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { loadLibrary, plain, sceneHash, sceneInHash, type Land, type LibraryData, type Named } from "./library-data"
+import { loadLibrary, plain, sceneHash, sceneInHash, takeWish, WISH, type Land, type LibraryData, type Named } from "./library-data"
 import { LibraryEngine, type Hover, type Mode } from "./library-engine"
 import { LibraryPanel } from "./library-panel"
 
@@ -37,9 +37,12 @@ export function Library() {
     const seen = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setNear(true), { rootMargin: "500px 0px" })
     seen.observe(root.current!)
     const hash = () => sceneInHash() && setNear(true)
+    const asked = () => setNear(true)
+    window.addEventListener(WISH, asked)
     window.addEventListener("hashchange", hash)
     return () => {
       seen.disconnect()
+      window.removeEventListener(WISH, asked)
       window.removeEventListener("hashchange", hash)
     }
   }, [])
@@ -62,34 +65,30 @@ export function Library() {
       ) : loaded ? (
         <Browser {...loaded} />
       ) : (
-        <div className="h-[640px] rounded-xl bg-muted motion-safe:animate-pulse" />
+        <div className="h-[600px] rounded-xl bg-muted motion-safe:animate-pulse" />
       )}
     </div>
   )
 }
 
-function Chips({ label, all, counts, value, onChange }: { label: string; all: Named[]; counts: Map<string, number>; value: string | null; onChange: (id: string | null) => void }) {
+function Pick({ label, every, all, counts, value, onChange }: { label: string; every: string; all: Named[]; counts: Map<string, number>; value: string | null; onChange: (id: string | null) => void }) {
   return (
-    <div role="group" aria-label={label} className="-mx-4 flex gap-1.5 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-      {all.map((o) => {
-        const on = o.id === value
-        return (
-          <button
-            key={o.id}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onChange(on ? null : o.id)}
-            className={cn(
-              "h-8 shrink-0 rounded-full border px-3 text-[13px] transition-colors",
-              FOCUS,
-              on ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:bg-accent hover:text-foreground",
-            )}
-          >
-            {o.name} <span className={cn("text-xs tabular-nums", on ? "opacity-70" : "opacity-60")}>{counts.get(o.id) ?? 0}</span>
-          </button>
-        )
-      })}
-    </div>
+    <span className="relative min-w-0 flex-1 basis-36 lg:max-w-[210px]">
+      <select
+        aria-label={label}
+        value={value ?? ""}
+        onChange={(e) => onChange(e.target.value || null)}
+        className={cn("h-10 w-full appearance-none truncate rounded-full border border-border bg-background pl-4 pr-9 text-base sm:text-sm", value === null ? "text-muted-foreground" : "font-medium", FOCUS)}
+      >
+        <option value="">{every}</option>
+        {all.map((o) => (
+          <option key={o.id} value={o.id} className="text-foreground">
+            {o.name} ({counts.get(o.id) ?? 0})
+          </option>
+        ))}
+      </select>
+      <ChevronDownIcon className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+    </span>
   )
 }
 
@@ -203,6 +202,19 @@ function Browser({ data, land, featured }: Loaded) {
     setKind(null)
     setRegion(null)
   }
+  // a bar of a chart was pressed
+  useEffect(() => {
+    const read = () => {
+      const w = takeWish()
+      if (!w) return
+      setQuery("")
+      setKind(w.kind ?? null)
+      setRegion(w.region ?? null)
+    }
+    read()
+    window.addEventListener(WISH, read)
+    return () => window.removeEventListener(WISH, read)
+  }, [])
   const surprise = () => {
     const from = shown.length ? shown : scenes.map((_, i) => i)
     show(from[Math.floor(Math.random() * from.length)])
@@ -222,15 +234,33 @@ function Browser({ data, land, featured }: Loaded) {
     show(list[(list.indexOf(open) + d + list.length) % list.length], true)
   }
 
-  const total = `${plural(scenes.length, "scene", "scenes")} in ${plural(new Set(scenes.map((s) => s.country)).size, "country", "countries")}`
+  const total = `${plural(scenes.length, "scene", "scenes")} shown, in ${plural(new Set(scenes.map((s) => s.country)).size, "country", "countries")}`
   const line = filtered ? (shown.length ? `${shown.length} of ${plural(scenes.length, "scene", "scenes")}, in ${plural(countries, "country", "countries")}` : "No scene matches") : total
   const tip = hover && scenes[hover.scene]
   const below = hover ? hover.y - hover.size / 2 < 76 : false
 
   return (
     <div>
-      {/* ---- search and filters */}
+      {/* ---- layout, search and filters */}
       <div className="flex flex-wrap items-center gap-2">
+        <div role="group" aria-label="Arrange the scenes" className="flex h-10 w-full rounded-full border border-border p-[3px] sm:w-auto">
+          {MODES.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              aria-pressed={mode === m.id}
+              onClick={() => setMode(m.id)}
+              className={cn(
+                "inline-flex flex-1 items-center justify-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors sm:flex-none",
+                FOCUS,
+                mode === m.id ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <m.icon className="h-4 w-4" />
+              {m.name}
+            </button>
+          ))}
+        </div>
         <div className="relative min-w-0 flex-1 basis-40">
           <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
@@ -242,47 +272,24 @@ function Browser({ data, land, featured }: Loaded) {
             className={cn("h-10 w-full rounded-full border border-border bg-background pl-10 pr-4 text-base placeholder:text-muted-foreground sm:text-sm", FOCUS)}
           />
         </div>
-        <button type="button" onClick={surprise} className={BUTTON}>
+        <button type="button" onClick={surprise} className={cn(BUTTON, "lg:order-last")}>
           <ShuffleIcon className="h-4 w-4" />
           Surprise me
         </button>
+        <Pick label="Kind of place" every="All kinds" all={data.kinds} counts={kinds} value={kind} onChange={setKind} />
+        <Pick label="Part of the world" every="Whole world" all={data.regions} counts={regions} value={region} onChange={setRegion} />
       </div>
-      <div className="mt-3 space-y-1">
-        <Chips label="Kind of place" all={data.kinds} counts={kinds} value={kind} onChange={setKind} />
-        <Chips label="Part of the world" all={data.regions} counts={regions} value={region} onChange={setRegion} />
-      </div>
-
-      <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <p className="flex min-h-8 items-center gap-3 text-sm">
-          <span aria-live="polite" className="tabular-nums">
-            {line}
-          </span>
-          {filtered && (
-            <button type="button" onClick={clear} className={cn("inline-flex items-center gap-1 rounded text-muted-foreground underline-offset-2 hover:text-foreground hover:underline", FOCUS)}>
-              <XIcon className="h-3.5 w-3.5" />
-              Clear
-            </button>
-          )}
-        </p>
-        <div role="group" aria-label="Arrange the scenes" className="flex w-full rounded-full border border-border p-1 sm:w-auto">
-          {MODES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              aria-pressed={mode === m.id}
-              onClick={() => setMode(m.id)}
-              className={cn(
-                "inline-flex h-8 flex-1 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-colors sm:flex-none",
-                FOCUS,
-                mode === m.id ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              <m.icon className="h-4 w-4" />
-              {m.name}
-            </button>
-          ))}
-        </div>
-      </div>
+      <p className="my-2 flex min-h-7 items-center gap-3 text-sm text-muted-foreground">
+        <span aria-live="polite" className="tabular-nums">
+          {line}
+        </span>
+        {filtered && (
+          <button type="button" onClick={clear} className={cn("inline-flex items-center gap-1 rounded text-foreground underline-offset-2 hover:underline", FOCUS)}>
+            <XIcon className="h-3.5 w-3.5" />
+            Clear
+          </button>
+        )}
+      </p>
 
       {/* ---- pictures */}
       {noCanvas ? (

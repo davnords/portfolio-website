@@ -1,0 +1,984 @@
+{
+ "layers": [
+  {
+   "id": "peabody",
+   "name": "George Peabody Library",
+   "where": "Baltimore, United States",
+   "range": [
+    1.9,
+    23.0
+   ],
+   "items": [
+    {
+     "label": "Colour",
+     "src": "/projects/megablend/data/peabody-colour.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Depth",
+     "src": "/projects/megablend/data/peabody-depth.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Surface direction, from the depth",
+     "src": "/projects/megablend/data/peabody-normal.webp",
+     "w": 512,
+     "h": 384
+    }
+   ]
+  },
+  {
+   "id": "hagiasophia",
+   "name": "Hagia Sophia",
+   "where": "Istanbul, Türkiye",
+   "range": [
+    3.6,
+    71.8
+   ],
+   "items": [
+    {
+     "label": "Colour",
+     "src": "/projects/megablend/data/hagiasophia-colour.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Depth",
+     "src": "/projects/megablend/data/hagiasophia-depth.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Surface direction, from the depth",
+     "src": "/projects/megablend/data/hagiasophia-normal.webp",
+     "w": 512,
+     "h": 384
+    }
+   ]
+  },
+  {
+   "id": "stgstrahov",
+   "name": "Strahov Library",
+   "where": "Prague, Czechia",
+   "range": [
+    2.8,
+    29.7
+   ],
+   "items": [
+    {
+     "label": "Colour",
+     "src": "/projects/megablend/data/stgstrahov-colour.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Depth",
+     "src": "/projects/megablend/data/stgstrahov-depth.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Surface direction, from the depth",
+     "src": "/projects/megablend/data/stgstrahov-normal.webp",
+     "w": 512,
+     "h": 384
+    }
+   ]
+  },
+  {
+   "id": "watarun",
+   "name": "Wat Arun",
+   "where": "Bangkok, Thailand",
+   "range": [
+    4.5,
+    55.1
+   ],
+   "items": [
+    {
+     "label": "Colour",
+     "src": "/projects/megablend/data/watarun-colour.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Depth",
+     "src": "/projects/megablend/data/watarun-depth.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Surface direction, from the depth",
+     "src": "/projects/megablend/data/watarun-normal.webp",
+     "w": 512,
+     "h": 384
+    }
+   ]
+  },
+  {
+   "id": "penapalace",
+   "name": "Pena Palace",
+   "where": "Sintra, Portugal",
+   "range": [
+    3.2,
+    24.2
+   ],
+   "items": [
+    {
+     "label": "Colour",
+     "src": "/projects/megablend/data/penapalace-colour.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Depth",
+     "src": "/projects/megablend/data/penapalace-depth.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Surface direction, from the depth",
+     "src": "/projects/megablend/data/penapalace-normal.webp",
+     "w": 512,
+     "h": 384
+    }
+   ]
+  },
+  {
+   "id": "soroca",
+   "name": "Soroca Fortress",
+   "where": "Soroca, Moldova",
+   "range": [
+    4.4,
+    109.6
+   ],
+   "items": [
+    {
+     "label": "Colour",
+     "src": "/projects/megablend/data/soroca-colour.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Depth",
+     "src": "/projects/megablend/data/soroca-depth.webp",
+     "w": 512,
+     "h": 384
+    },
+    {
+     "label": "Surface direction, from the depth",
+     "src": "/projects/megablend/data/soroca-normal.webp",
+     "w": 512,
+     "h": 384
+    }
+   ]
+  }
+ ],
+ "walks": [
+  {
+   "id": "peabody",
+   "name": "George Peabody Library",
+   "where": "Baltimore, United States",
+   "frames": [
+    {
+     "colour": {
+      "src": "/projects/megablend/data/peabody-w0.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/peabody-w0d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 19,
+     "range": [
+      3.3,
+      26.9
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/peabody-w1.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/peabody-w1d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 21,
+     "range": [
+      1.9,
+      23.0
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/peabody-w2.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/peabody-w2d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 47,
+     "range": [
+      2.5,
+      17.2
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/peabody-w3.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/peabody-w3d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 34,
+     "range": [
+      2.7,
+      15.3
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/peabody-w4.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/peabody-w4d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 20,
+     "range": [
+      3.9,
+      14.0
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/peabody-w5.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/peabody-w5d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 34,
+     "range": [
+      5.0,
+      10.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hagiasophia",
+   "name": "Hagia Sophia",
+   "where": "Istanbul, Türkiye",
+   "frames": [
+    {
+     "colour": {
+      "src": "/projects/megablend/data/hagiasophia-w0.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/hagiasophia-w0d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 19,
+     "range": [
+      3.6,
+      71.8
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/hagiasophia-w1.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/hagiasophia-w1d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 19,
+     "range": [
+      3.8,
+      69.6
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/hagiasophia-w2.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/hagiasophia-w2d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 19,
+     "range": [
+      4.0,
+      66.9
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/hagiasophia-w3.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/hagiasophia-w3d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 23,
+     "range": [
+      3.5,
+      64.9
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/hagiasophia-w4.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/hagiasophia-w4d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 23,
+     "range": [
+      2.5,
+      62.2
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/hagiasophia-w5.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/hagiasophia-w5d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 30,
+     "range": [
+      5.6,
+      57.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stgstrahov",
+   "name": "Strahov Library",
+   "where": "Prague, Czechia",
+   "frames": [
+    {
+     "colour": {
+      "src": "/projects/megablend/data/stgstrahov-w0.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/stgstrahov-w0d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 22,
+     "range": [
+      2.8,
+      29.7
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/stgstrahov-w1.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/stgstrahov-w1d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 36,
+     "range": [
+      5.1,
+      28.6
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/stgstrahov-w2.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/stgstrahov-w2d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 22,
+     "range": [
+      2.6,
+      26.9
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/stgstrahov-w3.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/stgstrahov-w3d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 23,
+     "range": [
+      1.9,
+      22.8
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/stgstrahov-w4.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/stgstrahov-w4d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      1.6,
+      21.0
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/stgstrahov-w5.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/stgstrahov-w5d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 25,
+     "range": [
+      1.8,
+      21.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "watarun",
+   "name": "Wat Arun",
+   "where": "Bangkok, Thailand",
+   "frames": [
+    {
+     "colour": {
+      "src": "/projects/megablend/data/watarun-w0.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/watarun-w0d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 25,
+     "range": [
+      4.5,
+      55.1
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/watarun-w1.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/watarun-w1d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 25,
+     "range": [
+      4.5,
+      52.3
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/watarun-w2.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/watarun-w2d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 31,
+     "range": [
+      3.0,
+      50.6
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/watarun-w3.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/watarun-w3d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 31,
+     "range": [
+      0.8,
+      41.4
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/watarun-w4.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/watarun-w4d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 25,
+     "range": [
+      1.4,
+      16.2
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/watarun-w5.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/watarun-w5d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 31,
+     "range": [
+      4.2,
+      110.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "penapalace",
+   "name": "Pena Palace",
+   "where": "Sintra, Portugal",
+   "frames": [
+    {
+     "colour": {
+      "src": "/projects/megablend/data/penapalace-w0.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/penapalace-w0d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      2.8,
+      27.6
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/penapalace-w1.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/penapalace-w1d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      3.0,
+      26.0
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/penapalace-w2.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/penapalace-w2d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 30,
+     "range": [
+      2.1,
+      7.7
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/penapalace-w3.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/penapalace-w3d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      1.8,
+      23.3
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/penapalace-w4.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/penapalace-w4d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      3.2,
+      24.2
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/penapalace-w5.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/penapalace-w5d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      2.9,
+      29.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "soroca",
+   "name": "Soroca Fortress",
+   "where": "Soroca, Moldova",
+   "frames": [
+    {
+     "colour": {
+      "src": "/projects/megablend/data/soroca-w0.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/soroca-w0d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      4.4,
+      109.6
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/soroca-w1.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/soroca-w1d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      5.4,
+      112.2
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/soroca-w2.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/soroca-w2d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      5.5,
+      32.5
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/soroca-w3.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/soroca-w3d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 24,
+     "range": [
+      5.5,
+      92.5
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/soroca-w4.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/soroca-w4d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 30,
+     "range": [
+      4.5,
+      97.2
+     ]
+    },
+    {
+     "colour": {
+      "src": "/projects/megablend/data/soroca-w5.webp",
+      "w": 512,
+      "h": 384
+     },
+     "depth": {
+      "src": "/projects/megablend/data/soroca-w5d.webp",
+      "w": 512,
+      "h": 384
+     },
+     "focal35": 53,
+     "range": [
+      5.0,
+      47.2
+     ]
+    }
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "id": "kizhi",
+   "name": "Church of the Transfiguration, Kizhi",
+   "where": "Russia",
+   "items": [
+    {
+     "label": "Clear",
+     "src": "/projects/megablend/data/kizhi-clear.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Low sun",
+     "src": "/projects/megablend/data/kizhi-golden.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Fog",
+     "src": "/projects/megablend/data/kizhi-fog.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Rain",
+     "src": "/projects/megablend/data/kizhi-rain.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Snow",
+     "src": "/projects/megablend/data/kizhi-snow.webp",
+     "w": 1056,
+     "h": 792
+    }
+   ]
+  },
+  {
+   "id": "reguliersgracht",
+   "name": "Reguliersgracht, Amsterdam",
+   "where": "Netherlands",
+   "items": [
+    {
+     "label": "Clear",
+     "src": "/projects/megablend/data/reguliersgracht-clear.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Low sun",
+     "src": "/projects/megablend/data/reguliersgracht-golden.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Fog",
+     "src": "/projects/megablend/data/reguliersgracht-fog.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Rain",
+     "src": "/projects/megablend/data/reguliersgracht-rain.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Snow",
+     "src": "/projects/megablend/data/reguliersgracht-snow.webp",
+     "w": 1056,
+     "h": 792
+    }
+   ]
+  },
+  {
+   "id": "kinderdijk",
+   "name": "Windmills at Kinderdijk",
+   "where": "Netherlands",
+   "items": [
+    {
+     "label": "Clear",
+     "src": "/projects/megablend/data/kinderdijk-clear.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Low sun",
+     "src": "/projects/megablend/data/kinderdijk-golden.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Fog",
+     "src": "/projects/megablend/data/kinderdijk-fog.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Rain",
+     "src": "/projects/megablend/data/kinderdijk-rain.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Snow",
+     "src": "/projects/megablend/data/kinderdijk-snow.webp",
+     "w": 1056,
+     "h": 792
+    }
+   ]
+  },
+  {
+   "id": "twin_churches",
+   "name": "Twin churches, Piazza del Popolo",
+   "where": "Rome, Italy",
+   "items": [
+    {
+     "label": "Clear",
+     "src": "/projects/megablend/data/twin_churches-clear.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Low sun",
+     "src": "/projects/megablend/data/twin_churches-golden.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Fog",
+     "src": "/projects/megablend/data/twin_churches-fog.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Rain",
+     "src": "/projects/megablend/data/twin_churches-rain.webp",
+     "w": 1056,
+     "h": 792
+    },
+    {
+     "label": "Snow",
+     "src": "/projects/megablend/data/twin_churches-snow.webp",
+     "w": 1056,
+     "h": 792
+    }
+   ]
+  }
+ ]
+}

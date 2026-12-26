@@ -1,3 +1,9 @@
+"use client"
+
+import { useState } from "react"
+import Image from "next/image"
+
+import { cn } from "@/lib/utils"
 import { Slider } from "./slider"
 
 const DIR = "/projects/megablend/compare"
@@ -74,26 +80,51 @@ const PAIRS = [
 
 const LINK = "underline decoration-border underline-offset-2 transition-colors hover:text-foreground"
 
-/** A real photo and a render of the same place under one slider. */
+/** A real photo and a render of the same place under one slider, and a picker for the place. */
 export function Comparison() {
+  const [at, setAt] = useState(0)
+  const p = PAIRS[at]
   return (
-    <div className="space-y-12">
-      {PAIRS.map((p) => (
-        <figure key={p.id}>
-          <Slider photo={`${DIR}/${p.id}_photo.webp`} render={`${DIR}/${p.id}_render.webp`} name={p.name} width={p.width} height={p.height} />
-          <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-semibold text-foreground">{p.name}.</span> {p.note} Photo:{" "}
-            <a href={p.photo.url} target="_blank" rel="noopener noreferrer" className={LINK}>
-              {p.photo.title}
-            </a>{" "}
-            by {p.photo.author},{" "}
-            <a href={p.photo.licenceUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-              {p.photo.licence}
-            </a>
-            , cropped and resized.
-          </figcaption>
-        </figure>
-      ))}
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-6">
+      <figure className="min-w-0">
+        <Slider key={p.id} photo={`${DIR}/${p.id}_photo.webp`} render={`${DIR}/${p.id}_render.webp`} name={p.name} width={p.width} height={p.height} />
+        <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-foreground">{p.name}.</span> {p.note} Photo:{" "}
+          <a href={p.photo.url} target="_blank" rel="noopener noreferrer" className={LINK}>
+            {p.photo.title}
+          </a>{" "}
+          by {p.photo.author},{" "}
+          <a href={p.photo.licenceUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+            {p.photo.licence}
+          </a>
+          , cropped and resized.
+        </figcaption>
+      </figure>
+      <div role="group" aria-label="Place" className="grid grid-cols-5 content-start gap-2 lg:grid-cols-1 lg:gap-3">
+        {PAIRS.map((q, i) => (
+          <button
+            key={q.id}
+            type="button"
+            aria-pressed={i === at}
+            aria-label={q.name}
+            onClick={() => setAt(i)}
+            className={cn(
+              "group flex items-center gap-3 rounded-md text-left text-sm leading-snug outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              i === at ? "font-medium" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <Image
+              src={`${DIR}/${q.id}_render.webp`}
+              alt=""
+              width={q.width}
+              height={q.height}
+              sizes="96px"
+              className={cn("aspect-[4/3] w-full rounded-md object-cover transition-opacity lg:w-24", i === at ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : "opacity-75 group-hover:opacity-100")}
+            />
+            <span className="hidden lg:block">{q.name.split(",")[0]}</span>
+          </button>
+        ))}
+      </div>
     </div>
   )
 }

@@ -92,3 +92,18 @@ export function sceneInHash(): string | null {
   }
 }
 export const sceneHash = (id: string) => KEY + encodeURIComponent(id)
+
+/* Charts further down ask the library for a filter. It may not be loaded yet, so the wish waits here. */
+export type Wish = { kind?: string; region?: string }
+let wish: Wish | null = null
+export const WISH = "megablend:library"
+export function askLibrary(w: Wish) {
+  wish = w
+  window.dispatchEvent(new Event(WISH))
+  document.getElementById("library")?.scrollIntoView({ block: "start" })
+}
+export function takeWish() {
+  const w = wish
+  wish = null
+  return w
+}

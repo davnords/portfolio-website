@@ -1,0 +1,794 @@
+[
+ {
+  "id": "bosra",
+  "name": "Roman Theatre at Bosra",
+  "where": "Syria",
+  "photo": {
+   "src": "/projects/megablend/pairs/bosra-photo.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/bosra-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Bosra, theatre",
+   "author": "Arian Zwegers",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bosra,_theatre.jpg"
+  }
+ },
+ {
+  "id": "himeji",
+  "name": "Himeji Castle",
+  "where": "Japan",
+  "photo": {
+   "src": "/projects/megablend/pairs/himeji-photo.webp",
+   "w": 1100,
+   "h": 825
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/himeji-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Himeji - Himeji357",
+   "author": "lumoplank",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "url": "https://commons.wikimedia.org/wiki/File:Himeji_-_Himeji357.jpg"
+  }
+ },
+ {
+  "id": "noravank",
+  "name": "Noravank Monastery",
+  "where": "Armenia",
+  "photo": {
+   "src": "/projects/megablend/pairs/noravank-photo.webp",
+   "w": 1024,
+   "h": 768
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/noravank-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Noravank Monastery (37398980212)",
+   "author": "David Stanley from Nanaimo, Canada",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Noravank_Monastery_(37398980212).jpg"
+  }
+ },
+ {
+  "id": "kinkakuji",
+  "name": "Kinkaku-ji (Golden Pavilion)",
+  "where": "Japan",
+  "photo": {
+   "src": "/projects/megablend/pairs/kinkakuji-photo.webp",
+   "w": 1100,
+   "h": 825
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/kinkakuji-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "The iconic Golden Pavilion (\"Kinkaku-ji\"), Kyoto, Japan",
+   "author": "OKJaguar",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_iconic_Golden_Pavilion_(%22Kinkaku-ji%22),_Kyoto,_Japan.jpg"
+  }
+ },
+ {
+  "id": "domeoftherock",
+  "name": "Dome of the Rock",
+  "where": "Jerusalem",
+  "photo": {
+   "src": "/projects/megablend/pairs/domeoftherock-photo.webp",
+   "w": 960,
+   "h": 720
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/domeoftherock-render.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "credit": {
+   "title": "Dome of the Rock 2022",
+   "author": "Middle East Minorities",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rock_2022.jpg"
+  }
+ },
+ {
+  "id": "peabody",
+  "name": "George Peabody Library",
+  "where": "United States",
+  "photo": {
+   "src": "/projects/megablend/pairs/peabody-photo.webp",
+   "w": 1100,
+   "h": 827
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/peabody-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "George Peabody Library, formerly the Library of the Peabody Institute of the City of Baltimore, is part of the Johns Hopkins Sheridan Libraries. Baltimore, Maryland LCCN2013646467.tif",
+   "author": "Carol M. Highsmith",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:George_Peabody_Library,_formerly_the_Library_of_the_Peabody_Institute_of_the_City_of_Baltimore,_is_part_of_the_Johns_Hopkins_Sheridan_Libraries._Baltimore,_Maryland_LCCN2013646467.tif"
+  }
+ },
+ {
+  "id": "stbasil",
+  "name": "Saint Basil's Cathedral",
+  "where": "Russia",
+  "photo": {
+   "src": "/projects/megablend/pairs/stbasil-photo.webp",
+   "w": 1100,
+   "h": 731
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/stbasil-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Moscow, Saint Basil's Cathedral, Moscow, Russia",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Moscow,_Saint_Basil%27s_Cathedral,_Moscow,_Russia.jpg"
+  }
+ },
+ {
+  "id": "itsukushima",
+  "name": "Itsukushima Shrine, Miyajima",
+  "where": "Japan",
+  "photo": {
+   "src": "/projects/megablend/pairs/itsukushima-photo.webp",
+   "w": 1100,
+   "h": 826
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/itsukushima-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Itsukushima (Miyajima Hiroshima) hdsr Torii S5 18",
+   "author": "Hyppolyte de Saint-Rambert",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Itsukushima_(Miyajima_Hiroshima)_hdsr_Torii_S5_18.jpg"
+  }
+ },
+ {
+  "id": "banteaysrei",
+  "name": "Banteay Srei",
+  "where": "Cambodia",
+  "photo": {
+   "src": "/projects/megablend/pairs/banteaysrei-photo.webp",
+   "w": 1100,
+   "h": 824
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/banteaysrei-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Banteay Srei 43a",
+   "author": "Olaf Tausch",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Banteay_Srei_43a.jpg"
+  }
+ },
+ {
+  "id": "jordanstairs",
+  "name": "Jordan Staircase",
+  "where": "Russia",
+  "photo": {
+   "src": "/projects/megablend/pairs/jordanstairs-photo.webp",
+   "w": 1100,
+   "h": 710
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/jordanstairs-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Jordan Staircase, the Hermitage, St. Petersburg (6) (36792470030)",
+   "author": "Richard Mortel from Riyadh, Saudi Arabia",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Jordan_Staircase,_the_Hermitage,_St._Petersburg_(6)_(36792470030).jpg"
+  }
+ },
+ {
+  "id": "potala",
+  "name": "Potala Palace",
+  "where": "China",
+  "photo": {
+   "src": "/projects/megablend/pairs/potala-photo.webp",
+   "w": 960,
+   "h": 640
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/potala-render.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "credit": {
+   "title": "布达拉宫 - panoramio (7)",
+   "author": "guan",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:%E5%B8%83%E8%BE%BE%E6%8B%89%E5%AE%AB_-_panoramio_(7).jpg"
+  }
+ },
+ {
+  "id": "newgrange",
+  "name": "Newgrange",
+  "where": "Ireland",
+  "photo": {
+   "src": "/projects/megablend/pairs/newgrange-photo.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/newgrange-render.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "credit": {
+   "title": "Newgrange - 04",
+   "author": "CHeitz",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Newgrange_-_04.jpg"
+  }
+ },
+ {
+  "id": "macaustpaul",
+  "name": "Ruins of Saint Paul's",
+  "where": "Macau",
+  "photo": {
+   "src": "/projects/megablend/pairs/macaustpaul-photo.webp",
+   "w": 1100,
+   "h": 825
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/macaustpaul-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Macao, Part III - Macau8690",
+   "author": "lumoplank",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Macao,_Part_III_-_Macau8690.jpg"
+  }
+ },
+ {
+  "id": "stgstrahov",
+  "name": "Strahov Theological Hall",
+  "where": "Czechia",
+  "photo": {
+   "src": "/projects/megablend/pairs/stgstrahov-photo.webp",
+   "w": 1024,
+   "h": 768
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/stgstrahov-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Library, Strahov Monastery",
+   "author": "johnomason",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/91451979@N00/46336234735/"
+  }
+ },
+ {
+  "id": "timgad",
+  "name": "Capitol of Timgad",
+  "where": "Algeria",
+  "photo": {
+   "src": "/projects/megablend/pairs/timgad-photo.webp",
+   "w": 960,
+   "h": 640
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/timgad-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Capitol (Timgad) 01",
+   "author": "Bernard Gagnon",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Capitol_(Timgad)_01.jpg"
+  }
+ },
+ {
+  "id": "saviorblood",
+  "name": "Church of the Savior on Blood",
+  "where": "Russia",
+  "photo": {
+   "src": "/projects/megablend/pairs/saviorblood-photo.webp",
+   "w": 1100,
+   "h": 825
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/saviorblood-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Church of the Savior on Blood – South Side - Церковь Спаса на Крови - Восточная сторона - Южная сторона - panoramio",
+   "author": "Edgar El",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Savior_on_Blood_%E2%80%93_South_Side_-_%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%A1%D0%BF%D0%B0%D1%81%D0%B0_%D0%BD%D0%B0_%D0%9A%D1%80%D0%BE%D0%B2%D0%B8_-_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0_-_%D0%AE%D0%B6%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0_-_panoramio.jpg"
+  }
+ },
+ {
+  "id": "hsinbyume",
+  "name": "Hsinbyume Pagoda, Mingun",
+  "where": "Myanmar",
+  "photo": {
+   "src": "/projects/megablend/pairs/hsinbyume-photo.webp",
+   "w": 1024,
+   "h": 768
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/hsinbyume-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Mya Thein Tan Pagoda",
+   "author": "David Stanley",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/79721788@N00/29440271948/"
+  }
+ },
+ {
+  "id": "tsuzumi",
+  "name": "Tsuzumi Gate",
+  "where": "Japan",
+  "photo": {
+   "src": "/projects/megablend/pairs/tsuzumi-photo.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/tsuzumi-render.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "credit": {
+   "title": "金沢駅鼓門",
+   "author": "金沢市 (City of Kanazawa)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "url": "https://open-imagedata.city.kanazawa.ishikawa.jp/data/detail/94"
+  }
+ },
+ {
+  "id": "punakha",
+  "name": "Punakha Dzong, Bhutan",
+  "where": "Bhutan",
+  "photo": {
+   "src": "/projects/megablend/pairs/punakha-photo.webp",
+   "w": 1100,
+   "h": 705
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/punakha-render.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "credit": {
+   "title": "Punakha Zhong, Punakha, Bhutan - panoramio",
+   "author": "David Broad",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Punakha_Zhong,_Punakha,_Bhutan_-_panoramio.jpg"
+  }
+ },
+ {
+  "id": "brandenburggate",
+  "name": "Brandenburg Gate",
+  "where": "Germany",
+  "photo": {
+   "src": "/projects/megablend/pairs/brandenburggate-photo.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/brandenburggate-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Berlin - 0266 - 16052015 - Brandenburger Tor",
+   "author": "Pierre-Selim Huard",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Berlin_-_0266_-_16052015_-_Brandenburger_Tor.jpg"
+  }
+ },
+ {
+  "id": "dougga",
+  "name": "Capitol of Dougga",
+  "where": "Tunisia",
+  "photo": {
+   "src": "/projects/megablend/pairs/dougga-photo.webp",
+   "w": 1100,
+   "h": 732
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/dougga-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "TUNISIE DOUGA CAPITOLE 001",
+   "author": "GIRAUD Patrick",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:TUNISIE_DOUGA_CAPITOLE_001.JPG"
+  }
+ },
+ {
+  "id": "krakdeschevaliers",
+  "name": "Krak des Chevaliers",
+  "where": "Syria",
+  "photo": {
+   "src": "/projects/megablend/pairs/krakdeschevaliers-photo.webp",
+   "w": 1100,
+   "h": 618
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/krakdeschevaliers-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Krak des Chevaliers Castle, Syria",
+   "author": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Krak_des_Chevaliers_Castle,_Syria.jpg"
+  }
+ },
+ {
+  "id": "nevskytallinn",
+  "name": "Alexander Nevsky Cathedral, Tallinn",
+  "where": "Estonia",
+  "photo": {
+   "src": "/projects/megablend/pairs/nevskytallinn-photo.webp",
+   "w": 1024,
+   "h": 768
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/nevskytallinn-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Aleksander Nevski Katedraal",
+   "author": "Leandro Neumann Ciuffo",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/leandrociuffo/48099312188/"
+  }
+ },
+ {
+  "id": "casamoneda",
+  "name": "National Mint of Bolivia",
+  "where": "Bolivia",
+  "photo": {
+   "src": "/projects/megablend/pairs/casamoneda-photo.webp",
+   "w": 1024,
+   "h": 683
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/casamoneda-render.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "credit": {
+   "title": "Potosí",
+   "author": "xiquinhosilva",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/xiquinho/53562647669/"
+  }
+ },
+ {
+  "id": "marsaba",
+  "name": "Mar Saba",
+  "where": "Palestine",
+  "photo": {
+   "src": "/projects/megablend/pairs/marsaba-photo.webp",
+   "w": 1024,
+   "h": 683
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/marsaba-render.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "credit": {
+   "title": "Mar Saba - Eastern Orthodox Christian monastery",
+   "author": "Mussi Katz",
+   "license": "Public domain mark 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "url": "https://www.flickr.com/photos/mussikatz/37995111171/"
+  }
+ },
+ {
+  "id": "lincolnmemorial",
+  "name": "Lincoln Memorial, Washington DC",
+  "where": "United States",
+  "photo": {
+   "src": "/projects/megablend/pairs/lincolnmemorial-photo.webp",
+   "w": 1100,
+   "h": 731
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/lincolnmemorial-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Lincoln Memorial (May 2014)",
+   "author": "TJH2018",
+   "license": "CC BY 3.0 us",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "url": "https://commons.wikimedia.org/wiki/File:Lincoln_Memorial_(May_2014).jpg"
+  }
+ },
+ {
+  "id": "luray",
+  "name": "Luray Caverns, Dream Lake",
+  "where": "United States",
+  "photo": {
+   "src": "/projects/megablend/pairs/luray-photo.webp",
+   "w": 960,
+   "h": 653
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/luray-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Luray Caverns - Luray, Virginia - DSC00707",
+   "author": "Daderot",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Luray_Caverns_-_Luray,_Virginia_-_DSC00707.jpg"
+  }
+ },
+ {
+  "id": "shahizinda",
+  "name": "Shah-i-Zinda",
+  "where": "Uzbekistan",
+  "photo": {
+   "src": "/projects/megablend/pairs/shahizinda-photo.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/shahizinda-render.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "credit": {
+   "title": "Unknown mausoleum №2, Shah-i-Zinda",
+   "author": "Bgag",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "url": "https://commons.wikimedia.org/wiki/File:Unknown_mausoleum_%E2%84%962,_Shah-i-Zinda.jpg"
+  }
+ },
+ {
+  "id": "victoriamemorial",
+  "name": "Victoria Memorial, Kolkata",
+  "where": "India",
+  "photo": {
+   "src": "/projects/megablend/pairs/victoriamemorial-photo.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/victoriamemorial-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Victoria Memorial Kolkata (24455078618)",
+   "author": "Ankur P from Pune, India",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Victoria_Memorial_Kolkata_(24455078618).jpg"
+  }
+ },
+ {
+  "id": "jeronimos",
+  "name": "Cloister of the Jerónimos Monastery",
+  "where": "Portugal",
+  "photo": {
+   "src": "/projects/megablend/pairs/jeronimos-photo.webp",
+   "w": 1100,
+   "h": 731
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/jeronimos-render.webp",
+   "w": 1100,
+   "h": 825
+  },
+  "credit": {
+   "title": "Cloister of the Jerónimos Monastery in Belém, Lisbon, 20250604 1313 9206",
+   "author": "Jakub Hałun",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Cloister_of_the_Jer%C3%B3nimos_Monastery_in_Bel%C3%A9m,_Lisbon,_20250604_1313_9206.jpg"
+  }
+ },
+ {
+  "id": "argebam",
+  "name": "Arg-e Bam",
+  "where": "Iran",
+  "photo": {
+   "src": "/projects/megablend/pairs/argebam-photo.webp",
+   "w": 1100,
+   "h": 751
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/argebam-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Bam cast 1",
+   "author": "Arian Zwegers",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bam_cast_1.jpg"
+  }
+ },
+ {
+  "id": "foumban",
+  "name": "Royal Palace of Foumban",
+  "where": "Cameroon",
+  "photo": {
+   "src": "/projects/megablend/pairs/foumban-photo.webp",
+   "w": 1100,
+   "h": 825
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/foumban-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "The Sultans Palace, Foumban",
+   "author": "Elin",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Sultans_Palace,_Foumban.jpg"
+  }
+ },
+ {
+  "id": "templeofheaven",
+  "name": "Temple of Heaven, Beijing",
+  "where": "China",
+  "photo": {
+   "src": "/projects/megablend/pairs/templeofheaven-photo.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/templeofheaven-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Hall of Prayer for Good Harvest",
+   "author": "Fong Chen",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvest.JPG"
+  }
+ },
+ {
+  "id": "bayon",
+  "name": "Bayon",
+  "where": "Cambodia",
+  "photo": {
+   "src": "/projects/megablend/pairs/bayon-photo.webp",
+   "w": 1100,
+   "h": 825
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/bayon-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Angkor Thom - Bayon - General",
+   "author": "Lohen11",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Angkor_Thom_-_Bayon_-_General.jpg"
+  }
+ },
+ {
+  "id": "mircastle",
+  "name": "Mir Castle",
+  "where": "Belarus",
+  "photo": {
+   "src": "/projects/megablend/pairs/mircastle-photo.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/mircastle-render.webp",
+   "w": 1056,
+   "h": 792
+  },
+  "credit": {
+   "title": "Mir, Belarus - panoramio (50)",
+   "author": "Pavel Kuritsyn",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mir,_Belarus_-_panoramio_(50).jpg"
+  }
+ },
+ {
+  "id": "malefriday",
+  "name": "Malé Friday Mosque",
+  "where": "Maldives",
+  "photo": {
+   "src": "/projects/megablend/pairs/malefriday-photo.webp",
+   "w": 1024,
+   "h": 768
+  },
+  "render": {
+   "src": "/projects/megablend/pairs/malefriday-render.webp",
+   "w": 1100,
+   "h": 733
+  },
+  "credit": {
+   "title": "Tombstones",
+   "author": "David Stanley (davidstanleytravel on Flickr)",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/davidstanleytravel/32146566723/"
+  }
+ }
+]

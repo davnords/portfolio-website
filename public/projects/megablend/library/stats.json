@@ -1,0 +1,281 @@
+{
+ "asOf": "2026-12-26",
+ "goal": 1000,
+ "places": 730,
+ "shown": 576,
+ "countries": 164,
+ "continents": 7,
+ "photos": 17380,
+ "renders": 25086,
+ "kinds": [
+  {
+   "id": "castles",
+   "name": "Castles, forts and palaces",
+   "n": 105
+  },
+  {
+   "id": "nature",
+   "name": "Nature",
+   "n": 60
+  },
+  {
+   "id": "ancient",
+   "name": "Ancient sites and ruins",
+   "n": 96
+  },
+  {
+   "id": "sacred",
+   "name": "Temples, churches and mosques",
+   "n": 199
+  },
+  {
+   "id": "bridges",
+   "name": "Bridges, stations and harbours",
+   "n": 61
+  },
+  {
+   "id": "monuments",
+   "name": "Monuments and sculpture",
+   "n": 59
+  },
+  {
+   "id": "public",
+   "name": "Halls, museums and theatres",
+   "n": 89
+  },
+  {
+   "id": "daily",
+   "name": "Streets, homes and industry",
+   "n": 61
+  }
+ ],
+ "regions": [
+  {
+   "id": "africa",
+   "name": "Africa",
+   "n": 81
+  },
+  {
+   "id": "asia",
+   "name": "Asia",
+   "n": 240
+  },
+  {
+   "id": "europe",
+   "name": "Europe",
+   "n": 249
+  },
+  {
+   "id": "north-and-central-america",
+   "name": "North and Central America",
+   "n": 82
+  },
+  {
+   "id": "south-america",
+   "name": "South America",
+   "n": 53
+  },
+  {
+   "id": "oceania-and-antarctica",
+   "name": "Oceania and Antarctica",
+   "n": 25
+  }
+ ],
+ "topCountries": [
+  {
+   "name": "United States",
+   "n": 29
+  },
+  {
+   "name": "India",
+   "n": 26
+  },
+  {
+   "name": "United Kingdom",
+   "n": 23
+  },
+  {
+   "name": "Italy",
+   "n": 22
+  },
+  {
+   "name": "Japan",
+   "n": 20
+  },
+  {
+   "name": "France",
+   "n": 20
+  },
+  {
+   "name": "Mexico",
+   "n": 17
+  },
+  {
+   "name": "Iran",
+   "n": 15
+  },
+  {
+   "name": "Spain",
+   "n": 15
+  },
+  {
+   "name": "China",
+   "n": 15
+  },
+  {
+   "name": "Brazil",
+   "n": 13
+  },
+  {
+   "name": "Egypt",
+   "n": 12
+  },
+  {
+   "name": "Portugal",
+   "n": 11
+  },
+  {
+   "name": "Germany",
+   "n": 11
+  },
+  {
+   "name": "Australia",
+   "n": 10
+  }
+ ],
+ "settings": [
+  {
+   "name": "Outdoors",
+   "n": 490
+  },
+  {
+   "name": "Indoors and outdoors",
+   "n": 145
+  },
+  {
+   "name": "Indoors",
+   "n": 95
+  }
+ ],
+ "challenges": [
+  {
+   "name": "Repetition",
+   "n": 527
+  },
+  {
+   "name": "Occlusion",
+   "n": 367
+  },
+  {
+   "name": "Fine detail",
+   "n": 274
+  },
+  {
+   "name": "Reflections",
+   "n": 176
+  },
+  {
+   "name": "Vegetation",
+   "n": 158
+  },
+  {
+   "name": "Symmetry",
+   "n": 137
+  },
+  {
+   "name": "Large depth range",
+   "n": 111
+  },
+  {
+   "name": "Water",
+   "n": 92
+  },
+  {
+   "name": "Look-alikes",
+   "n": 91
+  },
+  {
+   "name": "Thin structures",
+   "n": 76
+  },
+  {
+   "name": "Glass",
+   "n": 48
+  },
+  {
+   "name": "Low texture",
+   "n": 25
+  }
+ ],
+ "growth": [
+  {
+   "date": "2026-12-19",
+   "n": 178
+  },
+  {
+   "date": "2026-12-20",
+   "n": 286
+  },
+  {
+   "date": "2026-12-21",
+   "n": 352
+  },
+  {
+   "date": "2026-12-22",
+   "n": 393
+  },
+  {
+   "date": "2026-12-23",
+   "n": 405
+  },
+  {
+   "date": "2026-12-24",
+   "n": 427
+  },
+  {
+   "date": "2026-12-25",
+   "n": 604
+  },
+  {
+   "date": "2026-12-26",
+   "n": 730
+  }
+ ],
+ "stages": [
+  {
+   "name": "Finished and checked",
+   "n": 301,
+   "about": "Compared with photographs; cameras, depth and labels tested"
+  },
+  {
+   "name": "Finished, label checks to come",
+   "n": 286,
+   "about": "Compared with photographs; the tests of cameras, depth and labels are next"
+  },
+  {
+   "name": "Being improved",
+   "n": 143,
+   "about": "Built, but not yet realistic enough or with a fault to repair; not shown here"
+  }
+ ],
+ "hero": [
+  "kinkakuji",
+  "stbasil",
+  "jordanstairs",
+  "bosra",
+  "potala",
+  "hsinbyume",
+  "peabody",
+  "noravank",
+  "darvaza",
+  "goldengate",
+  "nevskytallinn",
+  "watpaknam",
+  "saviorblood",
+  "krakdeschevaliers",
+  "alley",
+  "itsukushima",
+  "longroom",
+  "domeoftherock"
+ ]
+}
