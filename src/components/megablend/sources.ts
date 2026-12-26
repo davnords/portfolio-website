@@ -44,8 +44,11 @@ export const SOURCES: { place: string; credits: { text: string; url?: string }[]
     place: "Vianden Castle",
     credits: [
       OSM,
-      { text: "Laser survey, building model and aerial pictures: Administration du cadastre et de la topographie, Grand Duchy of Luxembourg, CC0 1.0", url: "https://data.public.lu/" },
-      { text: "Hills across the border: Terrain Tiles, public domain", url: "https://registry.opendata.aws/terrain-tiles/" },
+      { text: "Laser survey, building model and aerial pictures: Administration du cadastre et de la topographie, Grand Duchy of Luxembourg, CC0 1.0, also inside the 3D model", url: "https://data.public.lu/" },
+      MODEL,
+      { text: "Hills across the border: Terrain Tiles, produced using Copernicus data and information funded by the European Union - EU-DEM layers", url: "https://github.com/tilezen/joerd/blob/master/docs/attribution.md" },
+      POLYHAVEN,
+      LEAVES,
     ],
   },
   {
