@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
+
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeftIcon } from "lucide-react"
@@ -5,6 +8,8 @@ import { ArrowLeftIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ModeToggle } from "@/components/mode-toggle"
 import { Comparison } from "@/components/megablend/comparison"
+import { Library } from "@/components/megablend/library"
+import type { Credit } from "@/components/megablend/library-data"
 import { Places } from "@/components/megablend/places"
 import { SOURCES } from "@/components/megablend/sources"
 
@@ -22,6 +27,34 @@ function SectionHeading({ eyebrow, title, lead }: { eyebrow: string; title: stri
       {lead && <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{lead}</p>}
     </div>
   )
+}
+
+/** Read while the page is built, so that the credits are in it whatever the browser loads later */
+const librarySources: Credit[] = (() => {
+  try {
+    return JSON.parse(readFileSync(join(process.cwd(), "public/projects/megablend/library/scenes.json"), "utf8")).sources ?? []
+  } catch {
+    return []
+  }
+})()
+
+function Credits({ list }: { list: Credit[] }) {
+  return list.map((c, i) => (
+    <span key={i} className="block">
+      {c.url ? (
+        <a
+          href={c.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-border underline-offset-2 transition-colors hover:text-foreground"
+        >
+          {c.text}
+        </a>
+      ) : (
+        c.text
+      )}
+    </span>
+  ))
 }
 
 export default function MegablendPage() {
@@ -66,6 +99,16 @@ export default function MegablendPage() {
           <Places />
         </section>
 
+        {/* ---------------------------------------------------------- library */}
+        <section id="library" className="scroll-mt-16 border-t border-border py-16 sm:py-20">
+          <SectionHeading
+            eyebrow="The library"
+            title="All scenes at a glance"
+            lead="Every small picture is a render of one scene. See them on the map, by kind of place or by colour, and open one for a closer look."
+          />
+          <Library />
+        </section>
+
         {/* ------------------------------------------------- photo and render */}
         <section className="border-t border-border py-16 sm:py-20">
           <SectionHeading
@@ -84,26 +127,22 @@ export default function MegablendPage() {
               <div key={s.place}>
                 <dt className="font-semibold">{s.place}</dt>
                 <dd className="mt-1 text-muted-foreground">
-                  {s.credits.map((c, i) => (
-                    <span key={i} className="block">
-                      {c.url ? (
-                        <a
-                          href={c.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-border underline-offset-2 transition-colors hover:text-foreground"
-                        >
-                          {c.text}
-                        </a>
-                      ) : (
-                        c.text
-                      )}
-                    </span>
-                  ))}
+                  <Credits list={s.credits} />
                 </dd>
               </div>
             ))}
           </dl>
+          {librarySources.length > 0 && (
+            <details className="mt-10 text-sm leading-relaxed">
+              <summary className="w-fit cursor-pointer rounded font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                Maps and heights of the library
+              </summary>
+              <div className="mt-3 gap-x-10 text-muted-foreground sm:columns-2 [&>span]:mb-2 [&>span]:break-inside-avoid">
+                <Credits list={librarySources} />
+              </div>
+              <p className="mt-3 text-muted-foreground">Further sources of a single scene are listed where it opens in the library.</p>
+            </details>
+          )}
         </section>
       </div>
     </main>

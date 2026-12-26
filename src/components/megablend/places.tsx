@@ -43,7 +43,10 @@ export function Places() {
   }, [])
   const close = useCallback(() => show(null), [show])
 
-  const card = open ? places?.find((p) => p.id === open) : undefined
+  // #vianden opens the 360° view, #vianden-3d the model
+  const solid = open?.endsWith("-3d") ?? false
+  const id = solid ? open!.slice(0, -3) : open
+  const card = id ? places?.find((p) => p.id === id) : undefined
 
   if (failed) return <p className="text-sm text-muted-foreground">The places could not be loaded. Please try again later.</p>
   return (
@@ -85,7 +88,7 @@ export function Places() {
           </li>
         ))}
       </ul>
-      {card && <Viewer key={card.id} card={card} onClose={close} />}
+      {card && <Viewer key={open} card={card} solid={solid} onClose={close} />}
     </>
   )
 }

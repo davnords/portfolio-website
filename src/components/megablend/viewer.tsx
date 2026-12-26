@@ -14,7 +14,7 @@ import { metres } from "./lens"
 const ModelView = dynamic(() => import("./model-view").then((m) => m.ModelView), { ssr: false })
 
 /** One place in the whole window. */
-export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void }) {
+export function Viewer({ card, solid: begin = false, onClose }: { card: PlaceCard; solid?: boolean; onClose: () => void }) {
   const root = useRef<HTMLDivElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const engine = useRef<PanoEngine | null>(null)
@@ -32,7 +32,7 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
   const [touch, setTouch] = useState(false)
   const [full, setFull] = useState(false)
   const [canFull, setCanFull] = useState(false)
-  const [solid, setSolid] = useState(false)
+  const [solid, setSolid] = useState(begin)
   const stood = useRef<number | null>(null)
 
   useEffect(() => {
