@@ -22,6 +22,31 @@ export type Light = {
   fog: [number, number, number]
 }
 
+/** The real 3D model of a place, files in PLACE/3d. A name ending in _s is the smaller version for phones. */
+export type Model = {
+  pages: number
+  /** rows of cells in the picture of the far trees */
+  treeRows: number
+  /** where the 360° picture of hills and sky was taken from */
+  center: [number, number, number]
+  /** yaw: from which side the camera looks, degrees clockwise from north; pitch: from how far above */
+  start: { target: [number, number, number]; yaw: number; pitch: number; dist: number }
+  limits: {
+    /** the point looked at stays in here */
+    box: [[number, number, number], [number, number, number]]
+    /** sides the building is finished on */
+    sides: [number, number]
+    dist: [number, number]
+    /** lowest height of the camera */
+    low: number
+  }
+  fly: { start: [number, number, number]; yaw: number }
+  /** cells a flying camera may enter, one bit each in free.bin */
+  free: { origin: [number, number, number]; cell: number; size: [number, number, number] }
+  /** bytes */
+  files: Record<string, number>
+}
+
 export type Place = {
   id: string
   name: string
@@ -35,6 +60,7 @@ export type Place = {
   depthRange: [number, number]
   start: number
   points: Point[]
+  model?: Model
 }
 
 export const thumbUrl = (id: string) => `${MEDIA_URL}/${id}/thumb.webp`

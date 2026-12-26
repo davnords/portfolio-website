@@ -1,5 +1,6 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { ArrowLeftIcon, LoaderCircleIcon, MaximizeIcon, MinimizeIcon } from "lucide-react"
 
@@ -8,6 +9,9 @@ import { MEDIA_URL, thumbUrl, type Place, type PlaceCard } from "./config"
 import { Controls, Legend, PILL, ProbeMark, type Settings } from "./controls"
 import { PanoEngine, type View } from "./engine"
 import { metres } from "./lens"
+
+// the model and its loaders come only when 3D is opened
+const ModelView = dynamic(() => import("./model-view").then((m) => m.ModelView), { ssr: false })
 
 /** One place in the whole window. */
 export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void }) {
@@ -28,6 +32,8 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
   const [touch, setTouch] = useState(false)
   const [full, setFull] = useState(false)
   const [canFull, setCanFull] = useState(false)
+  const [solid, setSolid] = useState(false)
+  const stood = useRef<number | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -45,11 +51,14 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
   }, [card.id])
 
   useEffect(() => {
-    if (!place || !host.current) return
+    if (!place || solid || !host.current) return
     let e: PanoEngine
     try {
-      e = new PanoEngine(host.current, place, {
-        onPoint: setPoint,
+      e = new PanoEngine(host.current, { ...place, start: stood.current ?? place.start }, {
+        onPoint: (id) => {
+          stood.current = id
+          setPoint(id)
+        },
         onView: (v) => {
           first.current ??= v
           setView(v)
@@ -80,7 +89,20 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
       engine.current = null
       e.dispose()
     }
-  }, [place])
+  }, [place, solid])
+
+  // The two views never hold memory at the same time: changing over closes one and opens the other
+  const change3d = useCallback(
+    (on: boolean) => {
+      if (on === solid || !place) return
+      setReady(false)
+      setPanel(false)
+      if (mark.current) mark.current.hidden = true
+      setSettings({ depth: false, fog: 0, look: place.lights[0].id })
+      setSolid(on)
+    },
+    [solid, place],
+  )
 
   // The page behind must not scroll; Escape leaves
   useEffect(() => {
@@ -127,13 +149,13 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
   const shown = settings?.depth ?? false
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+      if (solid || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
       if (e.key === "d") depth(!shown)
       else if (e.key === "r") reset()
     }
     window.addEventListener("keydown", key)
     return () => window.removeEventListener("keydown", key)
-  }, [depth, reset, shown])
+  }, [depth, reset, shown, solid])
 
   const untouched =
     !!place && !!settings && !!view && !settings.depth && settings.fog === 0 && settings.look === place.lights[0].id && view.lens === "normal" && Math.abs(view.mm - (first.current?.mm ?? view.mm)) < 0.05
@@ -143,7 +165,7 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
       <div ref={host} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
 
       {/* the thumbnail stands in until the first picture is there */}
-      <div className={cn("pointer-events-none absolute inset-0 transition-opacity duration-700", ready && "opacity-0")}>
+      <div className={cn("pointer-events-none absolute inset-0 transition-opacity duration-700", (ready || solid) && "opacity-0")}>
         {/* eslint-disable-next-line @next/next/no-img-element -- served from separate file hosting */}
         <img src={thumbUrl(card.id)} alt="" className="h-full w-full scale-110 object-cover opacity-50 blur-2xl" />
         {!error && <LoaderCircleIcon className="absolute left-1/2 top-1/2 -ml-3 -mt-3 h-6 w-6 animate-spin text-white/80" />}
@@ -153,6 +175,8 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
           {error}
         </p>
       )}
+
+      {solid && place?.model && <ModelView place={{ ...place, model: place.model }} touch={touch} />}
 
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-5">
         <div className={cn("pointer-events-auto flex min-w-0 items-center rounded-full p-1 pr-4", PILL)}>
@@ -165,6 +189,24 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
+          {place?.model && (
+            <div role="group" aria-label="View" className={cn("pointer-events-auto flex rounded-full p-1", PILL)}>
+              {[false, true].map((on) => (
+                <button
+                  key={String(on)}
+                  type="button"
+                  aria-pressed={solid === on}
+                  onClick={() => change3d(on)}
+                  className={cn(
+                    "h-9 rounded-full px-3.5 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white",
+                    solid === on ? "bg-white text-neutral-950" : "text-white/75 hover:text-white",
+                  )}
+                >
+                  {on ? "3D" : "360°"}
+                </button>
+              ))}
+            </div>
+          )}
           {canFull && (
             <button
               type="button"
@@ -178,15 +220,16 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
         </div>
       </div>
 
-      <p className={cn("pointer-events-none absolute left-1/2 top-[max(5rem,calc(env(safe-area-inset-top)+4.5rem))] w-max max-w-[92vw] -translate-x-1/2 rounded-full px-3.5 py-1.5 text-center text-xs text-white/85 transition-opacity duration-700 sm:top-24", PILL, (!hint || !ready) && "opacity-0")}>
+      <p className={cn("pointer-events-none absolute left-1/2 top-[max(5rem,calc(env(safe-area-inset-top)+4.5rem))] w-max max-w-[92vw] -translate-x-1/2 rounded-full px-3.5 py-1.5 text-center text-xs text-white/85 transition-opacity duration-700 sm:top-24", PILL, (!hint || !ready || solid) && "opacity-0")}>
         {touch ? "Drag to look, pinch to zoom, tap a ring to walk there" : "Drag to look, scroll to zoom, click a ring to walk there"}
       </p>
 
       <ProbeMark mark={mark} />
 
+      {!solid && (
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-5">
         {place && settings?.depth && !panel && <Legend range={place.depthRange} />}
-        <div className="flex flex-col items-center gap-2 lg:flex-row lg:gap-3">
+        <div className="relative flex flex-col items-center gap-2 lg:flex-row lg:gap-3">
         {place && (
           <nav aria-label="Standing points" className={cn("pointer-events-auto flex rounded-full p-1", PILL)}>
             {place.points.map((p, i) => (
@@ -223,6 +266,7 @@ export function Viewer({ card, onClose }: { card: PlaceCard; onClose: () => void
         )}
         </div>
       </div>
+      )}
     </div>
   )
 }

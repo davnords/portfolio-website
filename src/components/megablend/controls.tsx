@@ -86,7 +86,8 @@ export function Controls({ place, settings, view, untouched, onDepth, onLook, on
   const Look = icon(look.id)
 
   return (
-    <div ref={root} className="pointer-events-auto relative">
+    // on a narrow screen the panel opens above the point numbers, unless the window is too low for that
+    <div ref={root} className="pointer-events-auto lg:relative [@media(max-height:25rem)]:relative">
       {open && (
         <div ref={panel} className={cn("absolute bottom-full left-1/2 mb-2 w-72 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 rounded-2xl p-3", PILL, "bg-black/70")}>
           {open === "look" && <Looks lights={place.lights} value={look.id} onChange={onLook} />}

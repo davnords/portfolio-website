@@ -2,7 +2,15 @@
 const OSM = { text: "Plan adapted from © OpenStreetMap contributors, ODbL 1.0", url: "https://www.openstreetmap.org/copyright" }
 
 export const SOURCES: { place: string; credits: { text: string; url?: string }[] }[] = [
-  { place: "Beiteddine Palace", credits: [OSM, { text: "Terrain: SRTM, NASA, public domain" }] },
+  {
+    place: "Beiteddine Palace",
+    credits: [
+      OSM,
+      { text: "Terrain: SRTM, NASA, public domain" },
+      { text: "Stone, bark and tree textures and sky: Poly Haven, CC0 1.0", url: "https://polyhaven.com/license" },
+      { text: "Leaf textures: ambientCG, CC0 1.0", url: "https://docs.ambientcg.com/license/" },
+    ],
+  },
   {
     place: "Painted Mosque, Tetovo",
     credits: [

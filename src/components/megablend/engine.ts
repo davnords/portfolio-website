@@ -96,8 +96,42 @@ const COMPOSE = /* glsl */ `
     vec4 same = w * step(abs(q - pick), vec4(pick > 0.0 ? 1.25 * PI / depthSize.y + 0.06 * pick : 0.0));
     return dot(q, same) / (same.x + same.y + same.z + same.w);
   }
+  /**
+   * Depth as colour, with a smooth outline. Of the 16 depth pixels around, those of the nearer and of the farther surface are
+   * averaged apart, so that no distance is made up in between; the line between the two is where a smooth weight of the nearer
+   * ones passes one half.
+   */
+  vec3 depthColour(sampler2D depth, vec2 uv, vec3 d) {
+    vec2 depthSize = vec2(textureSize(depth, 0));
+    vec2 at = uv * depthSize - 0.5, base = floor(at), f = at - base, g = 1.0 - f;
+    vec4 wx = vec4(g.x * g.x * g.x, 4.0 - 3.0 * f.x * f.x * (2.0 - f.x), 4.0 - 3.0 * g.x * g.x * (2.0 - g.x), f.x * f.x * f.x) / 6.0;
+    vec4 wy = vec4(g.y * g.y * g.y, 4.0 - 3.0 * f.y * f.y * (2.0 - f.y), 4.0 - 3.0 * g.y * g.y * (2.0 - g.y), f.y * f.y * f.y) / 6.0;
+    float q[16];
+    float low = 1e9, high = 0.0;
+    for (int i = 0; i < 16; i++) {
+      vec4 raw = texture2D(depth, (base + vec2(float(i % 4) - 1.0, float(i / 4) - 1.0) + 0.5) / depthSize);
+      q[i] = (raw.r * 65280.0 + raw.g * 255.0) / 65535.0 / depthScale;
+      low = min(low, q[i]);
+      high = max(high, q[i]);
+    }
+    bool jump = low <= 0.0 || high - low > 3.0 * (1.25 * PI / depthSize.y + 0.06 * high);
+    float split = jump ? 0.5 * (low + high) : -1.0;
+    vec2 near = vec2(0.0), far = vec2(0.0);
+    for (int i = 0; i < 16; i++) {
+      float w = wx[i % 4] * wy[i / 4];
+      if (q[i] > split && q[i] > 0.0) near += vec2(q[i] * w, w);
+      else if (q[i] > 0.0) far += vec2(q[i] * w, w);
+    }
+    vec3 a = finish(vec3(0.0), near.x / max(near.y, 1e-6), d, vec3(0.0));
+    if (!jump) return a;
+    vec3 b = finish(vec3(0.0), low > 0.0 || far.y > 0.5 * (1.0 - near.y) ? far.x / max(far.y, 1e-6) : 0.0, d, vec3(0.0));
+    // one screen pixel wide: how fast the weight changes follows from the size of a depth pixel on the screen
+    float pixel = clamp(length(fwidth(d)) * depthSize.y / PI, 0.05, 2.0) * 0.6;
+    return mix(b, a, clamp((near.y - 0.5) / pixel + 0.5, 0.0, 1.0));
+  }
   vec3 pano(sampler2D tex, sampler2D depth, bool has, vec3 d, float turn, vec3 tint) {
     vec2 uv = vec2(fract((atan(d.x, d.y) + turn) / (2.0 * PI) + 0.5), acos(clamp(d.z, -1.0, 1.0)) / PI);
+    if (has && showDepth) return depthColour(depth, uv, d);
     vec3 c = sharp(tex, uv);
     if (!has || (!showDepth && fog <= 0.0)) return c;
     return finish(c, nearness(depth, tex, uv, c), d, tint);
