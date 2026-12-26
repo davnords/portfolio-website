@@ -82,6 +82,37 @@ const WATER_FRAGMENT = /* glsl */ `
     gl_FragColor = vec4(mix(c, skyAt(r), grainy * f), 1.0);
   }
 `
+/** Open water: the picture from above for the bed, a mirror image drawn at half size, small waves that move. Towards the rim it runs over into the 360° picture. */
+const RIVER_FRAGMENT = /* glsl */ `
+  varying vec2 vUv;
+  varying vec3 vWorld;
+  uniform sampler2D map, grain, mirror;
+  uniform mat4 mirrorMatrix;
+  uniform float time, rim;
+  uniform vec3 center;
+  uniform bool plain;
+  ${SKY_GLSL}
+  void main() {
+    vec3 v = vWorld - cameraPosition;
+    float far = length(v);
+    vec3 d = v / far;
+    vec2 p = vWorld.xy, flow = vec2(-0.9, -0.35) * time;
+    vec2 w = texture2D(grain, (p + flow * 0.35) * 0.031).rg + texture2D(grain, (p.yx - flow.yx * 0.22) * 0.083).gr + texture2D(grain, (p + flow * 0.5) * 0.21).rg - 1.5;
+    w *= 0.11 * smoothstep(260.0, 20.0, far) + 0.02;
+    vec3 c = texture2D(map, vUv + w * 0.004).rgb;
+    float f = 0.03 + 0.97 * pow(1.0 - clamp(dot(-d, normalize(vec3(w, 1.0))), 0.0, 1.0), 4.0);
+    vec4 q = mirrorMatrix * vec4(vWorld + vec3(w * min(far, 60.0) * 0.06, 0.0), 1.0);
+    vec2 s = q.xy / q.w;
+    // small waves draw a mirror image out downwards
+    vec3 r = 0.4 * texture2D(mirror, s).rgb;
+    r += 0.2 * (texture2D(mirror, s + vec2(0.001, 0.004)).rgb + texture2D(mirror, s - vec2(0.001, 0.004)).rgb);
+    r += 0.1 * (texture2D(mirror, s + vec2(-0.001, 0.009)).rgb + texture2D(mirror, s - vec2(-0.001, 0.009)).rgb);
+    c = mix(c, r, clamp(f * 1.15, 0.0, 0.92));
+    vec2 m = abs(p) / rim;
+    float edge = smoothstep(0.72, 0.985, max(m.x, m.y));
+    gl_FragColor = vec4(mix(c, plain ? vec3(0.60, 0.62, 0.64) : skyAt(vWorld - center), edge), 1.0);
+  }
+`
 const LAND_FRAGMENT = /* glsl */ `
   varying vec3 vWorld;
   uniform vec3 center;
@@ -203,6 +234,14 @@ export class ModelEngine {
   private lines = new THREE.Group()
   private forest: THREE.Mesh | null = null
   private free: Uint8Array | null = null
+  /** open water with its mirror image, at places that have some */
+  private river: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null = null
+  private mirror: THREE.WebGLRenderTarget | null = null
+  private mirrorCamera = new THREE.PerspectiveCamera()
+  private awake = 0
+  private clock = 0
+  private drawn = 0
+  private readonly still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   private surface: Surface = "textured"
   private travel: Travel = "orbit"
   private shared: Record<string, THREE.IUniform>
@@ -285,6 +324,7 @@ export class ModelEngine {
     })
     seen.forEach((x) => x.dispose())
     this.scene.clear()
+    this.mirror?.dispose()
     this.ktx.dispose()
     this.renderer.dispose()
     this.renderer.forceContextLoss()
@@ -385,8 +425,14 @@ export class ModelEngine {
       if (n >= 0) {
         const water = name.startsWith("water")
         const uniforms: Record<string, THREE.IUniform> = { map: { value: this.lit.get(n) }, grain: u.grain, grainy: u.grainy }
+        const river = water ? this.model.river : undefined
         if (water) uniforms.sky = u.sky
-        mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: WORLD_VERTEX, fragmentShader: water ? WATER_FRAGMENT : PAGE_FRAGMENT, uniforms }))
+        if (river) {
+          this.mirror = new THREE.WebGLRenderTarget(4, 4, { samples: this.small ? 0 : 4 })
+          Object.assign(uniforms, { center: u.center, plain: u.plain, mirror: { value: this.mirror.texture }, mirrorMatrix: { value: new THREE.Matrix4() }, time: { value: 0 }, rim: { value: river } })
+        }
+        mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: WORLD_VERTEX, fragmentShader: river ? RIVER_FRAGMENT : water ? WATER_FRAGMENT : PAGE_FRAGMENT, uniforms }))
+        if (river) this.river = mesh
         // lines of the wireframe lie on the faces
         mesh.material.polygonOffset = true
         mesh.material.polygonOffsetFactor = mesh.material.polygonOffsetUnits = 1
@@ -440,6 +486,7 @@ export class ModelEngine {
     this.scene.add(dome)
     this.lines.visible = false
     this.scene.add(this.lines)
+    this.resize()
   }
 
   private leaves(vertexShader: string, map: THREE.Texture, cut: number) {
@@ -609,6 +656,8 @@ export class ModelEngine {
     // hold about 55 degrees across the shorter side
     this.camera.fov = w > h ? 44 : (2 * Math.atan(Math.tan(27 * DEG) / Math.max(w / h, 0.5))) / DEG
     this.camera.updateProjectionMatrix()
+    const k = this.ratio * (this.small ? 0.4 : 0.5)
+    this.mirror?.setSize(Math.max(4, Math.round(w * k)), Math.max(4, Math.round(h * k)))
     this.dirty = true
   }
 
@@ -767,12 +816,23 @@ export class ModelEngine {
       }
       if (this.dirty) this.place3d(n)
     }
-    if (!this.dirty) {
+    // the river runs on for a while after the last touch, at half the rate, and then comes to rest
+    let runs = false
+    if (this.river && !this.still) {
+      if (this.dirty) this.awake = t
+      const ease = clamp((25000 - (t - this.awake)) / 4000, 0, 1)
+      this.clock += dt * ease
+      this.river.material.uniforms.time.value = this.clock
+      runs = ease > 0 && t - this.drawn > 30
+    }
+    if (!this.dirty && !runs) {
       this.slow = 0
       return
     }
+    const turned = this.dirty
     this.dirty = false
-    this.draw()
+    this.drawn = t
+    this.draw(turned)
     // a device that cannot keep up gets fewer pixels, not fewer pictures per second
     if (moving && gap < 200) {
       this.slow = this.slow * 0.94 + gap * 0.06
@@ -784,8 +844,40 @@ export class ModelEngine {
     }
   }
 
-  private draw() {
+  private draw(turned = true) {
+    if (this.river && this.mirror && turned) this.reflect(this.river, this.mirror)
     this.renderer.render(this.scene, this.camera)
+  }
+
+  /** The scene as the water shows it: seen from under its surface (z = 0), without what lies below. */
+  private reflect(river: THREE.Mesh, target: THREE.WebGLRenderTarget) {
+    const c = this.camera, m = this.mirrorCamera
+    const ahead = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion), up = new THREE.Vector3(0, 1, 0).applyQuaternion(c.quaternion)
+    m.position.set(c.position.x, c.position.y, -c.position.z)
+    // turned upside down, so that faces do not become their own backs
+    m.up.set(-up.x, -up.y, up.z)
+    m.lookAt(m.position.x + ahead.x, m.position.y + ahead.y, m.position.z - ahead.z)
+    m.updateMatrixWorld()
+    m.projectionMatrix.copy(c.projectionMatrix)
+    this.river!.material.uniforms.mirrorMatrix.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(m.projectionMatrix).multiply(m.matrixWorldInverse)
+    // the near plane is laid on the water
+    const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.03).applyMatrix4(m.matrixWorldInverse)
+    const e = m.projectionMatrix.elements
+    const k = new THREE.Vector4(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant)
+    const q = new THREE.Vector4((Math.sign(k.x) + e[8]) / e[0], (Math.sign(k.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14])
+    k.multiplyScalar(2 / k.dot(q))
+    e[2] = k.x
+    e[6] = k.y
+    e[10] = k.z + 1
+    e[14] = k.w
+    m.projectionMatrixInverse.copy(m.projectionMatrix).invert()
+    const lines = this.lines.visible
+    river.visible = this.lines.visible = false
+    this.renderer.setRenderTarget(target)
+    this.renderer.render(this.scene, m)
+    this.renderer.setRenderTarget(null)
+    river.visible = true
+    this.lines.visible = lines
   }
 
   /** For tests and stills: put the camera at once. */

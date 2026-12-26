@@ -48,11 +48,14 @@ export const SOURCES: { place: string; credits: { text: string; url?: string }[]
   {
     place: "Chapel Bridge, Lucerne",
     credits: [
-      { text: "Laser survey, building models and aerial picture: © swisstopo", url: "https://www.swisstopo.admin.ch/en/free-geodata-ogd" },
+      { text: "Laser survey, terrain, building models and aerial picture: © swisstopo, also inside the 3D model", url: "https://www.swisstopo.admin.ch/en/free-geodata-ogd" },
       OSM,
+      MODEL,
       {
         text: "Mountains: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
       },
+      POLYHAVEN,
+      LEAVES,
     ],
   },
 ]

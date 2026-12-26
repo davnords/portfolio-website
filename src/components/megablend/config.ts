@@ -27,6 +27,8 @@ export type Model = {
   pages: number
   /** rows of cells in the picture of the far trees */
   treeRows: number
+  /** half the width in metres of the square with open water at z = 0, where there is some */
+  river?: number
   /** where the 360° picture of hills and sky was taken from */
   center: [number, number, number]
   /** yaw: from which side the camera looks, degrees clockwise from north; pitch: from how far above */

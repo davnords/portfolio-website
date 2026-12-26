@@ -157,6 +157,7 @@ export function ModelView({ place, touch }: { place: Place & { model: Model }; t
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className={cn("rounded underline underline-offset-2 hover:text-white", FOCUS)}>
               © OpenStreetMap contributors, ODbL 1.0
             </a>
+            {place.id === "kapellbruecke" && ", survey: © swisstopo"}
           </p>
         </div>
       )}
