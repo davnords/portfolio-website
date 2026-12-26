@@ -61,7 +61,7 @@ export default function MegablendPage() {
           <SectionHeading
             eyebrow="Explore"
             title="Look around inside the scenes"
-            lead="Pick a place, look in every direction, and walk from point to point. Each point is a 360° render with exact depth, so moving between two of them shows the real parallax. Switch to depth, change the lens, or let fog come in. At Beiteddine Palace, the Painted Mosque and the Chapel Bridge, 3D opens the scene itself as a model to turn, zoom and fly through."
+            lead="Pick a place, look in every direction, and walk from point to point. Each point is a 360° render with exact depth, so moving between two of them shows the real parallax. Switch to depth, change the lens, or let fog come in. At Beiteddine Palace, the Painted Mosque, the Chapel Bridge and the Great Buddha Hall, 3D opens the scene itself as a model to turn, zoom and fly through."
           />
           <Places />
         </section>

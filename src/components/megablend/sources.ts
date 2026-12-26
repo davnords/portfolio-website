@@ -34,7 +34,10 @@ export const SOURCES: { place: string; credits: { text: string; url?: string }[]
     place: "Great Buddha Hall, Tōdai-ji",
     credits: [
       OSM,
-      { text: "Hills adapted from elevation tiles of the Geospatial Information Authority of Japan", url: "https://maps.gsi.go.jp/development/ichiran.html" },
+      MODEL,
+      { text: "Hills adapted from elevation tiles of the Geospatial Information Authority of Japan, also inside the 3D model", url: "https://maps.gsi.go.jp/development/ichiran.html" },
+      POLYHAVEN,
+      LEAVES,
     ],
   },
   {

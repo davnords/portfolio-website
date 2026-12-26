@@ -656,7 +656,7 @@ export class ModelEngine {
     // hold about 55 degrees across the shorter side
     this.camera.fov = w > h ? 44 : (2 * Math.atan(Math.tan(27 * DEG) / Math.max(w / h, 0.5))) / DEG
     this.camera.updateProjectionMatrix()
-    const k = this.ratio * (this.small ? 0.4 : 0.5)
+    const k = this.ratio * (this.small ? 0.3 : 0.5)
     this.mirror?.setSize(Math.max(4, Math.round(w * k)), Math.max(4, Math.round(h * k)))
     this.dirty = true
   }
@@ -871,12 +871,15 @@ export class ModelEngine {
     e[10] = k.z + 1
     e[14] = k.w
     m.projectionMatrixInverse.copy(m.projectionMatrix).invert()
-    const lines = this.lines.visible
+    const lines = this.lines.visible, trees = this.forest?.visible ?? false
     river.visible = this.lines.visible = false
+    // the far trees are the dearest part of the picture and hardly show in the water of a phone
+    if (this.forest) this.forest.visible = trees && !this.small
     this.renderer.setRenderTarget(target)
     this.renderer.render(this.scene, m)
     this.renderer.setRenderTarget(null)
     river.visible = true
+    if (this.forest) this.forest.visible = trees
     this.lines.visible = lines
   }
 
