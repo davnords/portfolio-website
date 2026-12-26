@@ -1,17 +1,17 @@
 {
  "asOf": "2026-12-26",
  "goal": 1000,
- "places": 730,
- "shown": 576,
+ "places": 733,
+ "shown": 579,
  "countries": 164,
  "continents": 7,
- "photos": 17380,
- "renders": 25086,
+ "photos": 16837,
+ "renders": 25184,
  "kinds": [
   {
    "id": "castles",
    "name": "Castles, forts and palaces",
-   "n": 105
+   "n": 106
   },
   {
    "id": "nature",
@@ -26,7 +26,7 @@
   {
    "id": "sacred",
    "name": "Temples, churches and mosques",
-   "n": 199
+   "n": 201
   },
   {
    "id": "bridges",
@@ -58,12 +58,12 @@
   {
    "id": "asia",
    "name": "Asia",
-   "n": 240
+   "n": 242
   },
   {
    "id": "europe",
    "name": "Europe",
-   "n": 249
+   "n": 250
   },
   {
    "id": "north-and-central-america",
@@ -146,7 +146,7 @@
  "settings": [
   {
    "name": "Outdoors",
-   "n": 490
+   "n": 493
   },
   {
    "name": "Indoors and outdoors",
@@ -238,7 +238,7 @@
   },
   {
    "date": "2026-12-26",
-   "n": 730
+   "n": 733
   }
  ],
  "stages": [
@@ -249,7 +249,7 @@
   },
   {
    "name": "Finished, label checks to come",
-   "n": 286,
+   "n": 289,
    "about": "Compared with photographs; the tests of cameras, depth and labels are next"
   },
   {
