@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
@@ -7,7 +7,7 @@
   "totals": {
     "citations": 213,
     "hIndex": 6,
-    "stars": 1725,
+    "stars": 1728,
     "papers": 9
   },
   "milestones": [
@@ -236,8 +236,8 @@
       "repo": "Parskatt/RoMaV2",
       "url": "https://github.com/Parskatt/RoMaV2",
       "created": "2025-11",
-      "stars": 810,
-      "reportedStars": 810,
+      "stars": 811,
+      "reportedStars": 811,
       "monthly": {
         "2025-11": 308,
         "2025-12": 62,
@@ -252,7 +252,7 @@
         "2026-09": 43,
         "2026-10": 30,
         "2026-11": 31,
-        "2026-12": 21
+        "2026-12": 22
       }
     },
     {
@@ -349,11 +349,11 @@
       "repo": "davnords/VGGT-Mu",
       "url": "https://github.com/davnords/VGGT-Mu",
       "created": "2026-11",
-      "stars": 89,
-      "reportedStars": 89,
+      "stars": 91,
+      "reportedStars": 91,
       "monthly": {
         "2026-11": 12,
-        "2026-12": 77
+        "2026-12": 79
       }
     }
   ]
