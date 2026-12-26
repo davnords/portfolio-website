@@ -123,7 +123,7 @@ export function ModelView({ place, touch }: { place: Place & { model: Model }; t
       </p>
 
       {ready && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-5">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-1.5 p-3 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
           <div role="toolbar" aria-label="3D view settings" aria-busy={busy} className={cn("pointer-events-auto flex items-center gap-1 rounded-full p-1", PILL)}>
             {!touch &&
               choice(
@@ -152,6 +152,12 @@ export function ModelView({ place, touch }: { place: Place & { model: Model }; t
               <RotateCcwIcon className="h-4 w-4" />
             </button>
           </div>
+          <p className="pointer-events-auto rounded-full bg-black/45 px-2.5 py-0.5 text-[11px] leading-4 text-white/85">
+            Plan data in this model:{" "}
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className={cn("rounded underline underline-offset-2 hover:text-white", FOCUS)}>
+              © OpenStreetMap contributors, ODbL 1.0
+            </a>
+          </p>
         </div>
       )}
     </>

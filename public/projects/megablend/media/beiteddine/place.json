@@ -171,24 +171,24 @@
    ]
   },
   "files": {
-   "clay0.ktx2": 564122,
-   "clay1.ktx2": 568053,
-   "clay2.ktx2": 555223,
-   "clay3.ktx2": 539830,
+   "clay0.ktx2": 543975,
+   "clay1.ktx2": 589218,
+   "clay2.ktx2": 540718,
+   "clay3.ktx2": 407316,
    "free.bin": 40800,
-   "page0.ktx2": 2966628,
-   "page0_s.ktx2": 814814,
-   "page1.ktx2": 2820412,
-   "page1_s.ktx2": 784975,
-   "page2.ktx2": 2552594,
-   "page2_s.ktx2": 747760,
-   "page3.ktx2": 2351719,
-   "page3_s.ktx2": 756189,
-   "scene.glb": 2439908,
-   "sky.ktx2": 3812273,
-   "sky_s.ktx2": 1075173,
-   "spray.ktx2": 1147486,
-   "tree.ktx2": 1035484
+   "page0.ktx2": 2794552,
+   "page0_s.ktx2": 785209,
+   "page1.ktx2": 2784164,
+   "page1_s.ktx2": 789667,
+   "page2.ktx2": 2654979,
+   "page2_s.ktx2": 764063,
+   "page3.ktx2": 1695660,
+   "page3_s.ktx2": 556784,
+   "scene.glb": 2416392,
+   "sky.ktx2": 3506794,
+   "sky_s.ktx2": 1002742,
+   "spray.ktx2": 1146743,
+   "tree.ktx2": 1035326
   }
  }
 }
