@@ -1,7 +1,7 @@
 /* Where the 360° pictures are served from. Set NEXT_PUBLIC_MEGABLEND_URL to move them to file hosting (which must allow CORS). */
 export const MEDIA_URL = (process.env.NEXT_PUBLIC_MEGABLEND_URL ?? "/projects/megablend/media").replace(/\/$/, "")
 
-export type PlaceCard = { id: string; name: string; country: string; points: number; lights: number }
+export type PlaceCard = { id: string; name: string; country: string; points: number; looks: string[] }
 
 export type Point = {
   id: number

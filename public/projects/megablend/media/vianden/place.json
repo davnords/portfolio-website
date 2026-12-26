@@ -11,6 +11,24 @@
     229,
     233
    ]
+  },
+  {
+   "id": "autumn",
+   "name": "Autumn",
+   "fog": [
+    237,
+    238,
+    238
+   ]
+  },
+  {
+   "id": "rain",
+   "name": "After rain",
+   "fog": [
+    229,
+    230,
+    231
+   ]
   }
  ],
  "files": {
