@@ -1,24 +1,33 @@
 /** What the scenes were built from, credited as their sources ask. */
 const OSM = { text: "Plan adapted from © OpenStreetMap contributors, ODbL 1.0", url: "https://www.openstreetmap.org/copyright" }
 
+/** For places whose 3D model can be loaded: the model contains data taken from the map. */
+const MODEL = { text: "The 3D model contains plan data from OpenStreetMap, available under the Open Database License (ODbL) 1.0", url: "https://opendatacommons.org/licenses/odbl/1-0/" }
+const POLYHAVEN = { text: "Stone, plaster, bark and tree textures and sky: Poly Haven, CC0 1.0", url: "https://polyhaven.com/license" }
+const LEAVES = { text: "Leaf textures: ambientCG, CC0 1.0", url: "https://docs.ambientcg.com/license/" }
+
 export const SOURCES: { place: string; credits: { text: string; url?: string }[] }[] = [
   {
     place: "Beiteddine Palace",
     credits: [
       OSM,
+      MODEL,
       { text: "Terrain: SRTM, NASA, public domain" },
-      { text: "Stone, bark and tree textures and sky: Poly Haven, CC0 1.0", url: "https://polyhaven.com/license" },
-      { text: "Leaf textures: ambientCG, CC0 1.0", url: "https://docs.ambientcg.com/license/" },
+      POLYHAVEN,
+      LEAVES,
     ],
   },
   {
     place: "Painted Mosque, Tetovo",
     credits: [
       OSM,
+      MODEL,
       {
         text: "Terrain Tiles: SRTM courtesy of the U.S. Geological Survey; EU-DEM produced using Copernicus data and information funded by the European Union",
         url: "https://registry.opendata.aws/terrain-tiles/",
       },
+      POLYHAVEN,
+      LEAVES,
     ],
   },
   {

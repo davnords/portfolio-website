@@ -128,5 +128,91 @@
  "depthRange": [
   1.4,
   400.0
- ]
+ ],
+ "model": {
+  "pages": 5,
+  "treeRows": 20,
+  "center": [
+   0.0,
+   2.0,
+   34.0
+  ],
+  "start": {
+   "target": [
+    0,
+    5.5,
+    5
+   ],
+   "yaw": 62,
+   "pitch": 14,
+   "dist": 43
+  },
+  "limits": {
+   "box": [
+    [
+     -13,
+     -19,
+     0
+    ],
+    [
+     13,
+     33,
+     24
+    ]
+   ],
+   "sides": [
+    0,
+    360
+   ],
+   "dist": [
+    2.5,
+    95
+   ],
+   "low": 0.7
+  },
+  "fly": {
+   "start": [
+    -0.4,
+    25.6,
+    1.65
+   ],
+   "yaw": 182
+  },
+  "free": {
+   "origin": [
+    -16.0,
+    -26.0,
+    -0.5
+   ],
+   "cell": 0.5,
+   "size": [
+    66,
+    126,
+    72
+   ]
+  },
+  "files": {
+   "clay0.ktx2": 606640,
+   "clay1.ktx2": 529317,
+   "clay2.ktx2": 157315,
+   "clay3.ktx2": 208734,
+   "clay4.ktx2": 147640,
+   "free.bin": 74844,
+   "page0.ktx2": 2983483,
+   "page0_s.ktx2": 852773,
+   "page1.ktx2": 2182088,
+   "page1_s.ktx2": 688536,
+   "page2.ktx2": 1147892,
+   "page2_s.ktx2": 225718,
+   "page3.ktx2": 1615708,
+   "page3_s.ktx2": 326065,
+   "page4.ktx2": 728375,
+   "page4_s.ktx2": 176757,
+   "scene.glb": 1809380,
+   "sky.ktx2": 1012334,
+   "sky_s.ktx2": 318912,
+   "spray.ktx2": 631160,
+   "tree.ktx2": 854134
+  }
+ }
 }
