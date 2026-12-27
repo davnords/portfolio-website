@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26",
+  "generatedAt": "2026-12-27",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
@@ -7,7 +7,7 @@
   "totals": {
     "citations": 213,
     "hIndex": 6,
-    "stars": 1728,
+    "stars": 1732,
     "papers": 9
   },
   "milestones": [
@@ -349,11 +349,11 @@
       "repo": "davnords/VGGT-Mu",
       "url": "https://github.com/davnords/VGGT-Mu",
       "created": "2026-11",
-      "stars": 91,
-      "reportedStars": 91,
+      "stars": 95,
+      "reportedStars": 95,
       "monthly": {
         "2026-11": 12,
-        "2026-12": 79
+        "2026-12": 83
       }
     }
   ]
