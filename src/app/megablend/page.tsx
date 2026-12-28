@@ -4,7 +4,6 @@ import { ArrowLeftIcon } from "lucide-react"
 
 import { ModeToggle } from "@/components/mode-toggle"
 import { Bars, Growth } from "@/components/megablend/charts"
-import { Comparison } from "@/components/megablend/comparison"
 import { Library } from "@/components/megablend/library"
 import { pictureUrl, sceneHash, type Credit } from "@/components/megablend/library-data"
 import { Nav } from "@/components/megablend/nav"
@@ -75,9 +74,13 @@ export default function MegablendPage() {
     { n: countries, name: "countries" },
     { n: continents, name: "continents" },
     { n: stages?.find((s) => s.name === "Finished and checked")?.n, name: "finished and checked" },
-    { n: goal, name: "places is the goal" },
+    { n: goal, name: "places in our first milestone" },
   ].filter((f): f is { n: number; name: string } => !!f.n)
-  const parts = PARTS.filter((p) => p.id !== "data" || layers.length + walks.length + conditions.length > 0)
+  const parts = PARTS.filter((p) => {
+    if (p.id === "quality") return pairs.length > 0
+    if (p.id === "data") return layers.length + walks.length + conditions.length > 0
+    return true
+  })
   const day = asOf && new Date(`${asOf}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
 
   return (
@@ -180,17 +183,11 @@ export default function MegablendPage() {
         </Section>
 
         {/* ---------------------------------------------------------- quality */}
-        <Section id="quality" title="Real photo, rendered scene" lead="Drag the divider to go from the photograph to our scene, seen from the same spot.">
-          <Comparison />
-          {pairs.length > 0 && (
-            <div className="mt-14">
-              <h3 className="mb-5 text-lg font-semibold tracking-tight">
-                More pairs <span className="font-normal text-muted-foreground">photo on the left, render on the right</span>
-              </h3>
-              <PairWall pairs={pairs} />
-            </div>
-          )}
-        </Section>
+        {pairs.length > 0 && (
+          <Section id="quality" title="Photos and renders" lead="Each pair shows the real photo on the left and the render on the right. Select a pair for a closer look.">
+            <PairWall pairs={pairs} />
+          </Section>
+        )}
 
         {/* ---------------------------------------------------------- data */}
         {layers.length + walks.length + conditions.length > 0 && (
@@ -223,7 +220,7 @@ export default function MegablendPage() {
 
         {/* ---------------------------------------------------------- progress */}
         {places && goal && (
-          <Section title="Where we are" lead={<>Work in progress{day && `, as of ${day}`}.</>}>
+          <Section title="Where we are" lead={<>Progress toward our first milestone{day && `, as of ${day}`}.</>}>
             <div className="flex items-baseline justify-between gap-4">
               <p>
                 <span className="text-4xl font-bold tracking-tight sm:text-5xl">{number(places)}</span> <span className="text-muted-foreground">of {number(goal)} places</span>

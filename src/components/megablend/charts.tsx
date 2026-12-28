@@ -110,7 +110,7 @@ export function Growth({ rows, goal, className }: { rows: { date: string; n: num
           viewBox={`0 0 ${W} ${H}`}
           tabIndex={0}
           role="img"
-          aria-label={`${number(last.n)} places on ${date(last.date, true)}, up from ${number(rows[0].n)} on ${date(rows[0].date, true)}${goal ? `. The goal is ${number(goal)}` : ""}. The table below has every day.`}
+          aria-label={`${number(last.n)} places on ${date(last.date, true)}, up from ${number(rows[0].n)} on ${date(rows[0].date, true)}${goal ? `. Our first milestone is ${number(goal)} places` : ""}. The table below has every day.`}
           className="block touch-pan-y rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onPointerMove={point}
           onPointerDown={point}
@@ -140,7 +140,7 @@ export function Growth({ rows, goal, className }: { rows: { date: string; n: num
             <>
               <line x1={pad.l} x2={W - pad.r} y1={y(goal)} y2={y(goal)} stroke="hsl(var(--muted-foreground))" strokeWidth={1.5} strokeDasharray="6 4" />
               <text x={pad.l} y={y(goal) - 8} className="fill-foreground text-xs font-medium">
-                Goal {number(goal)}
+                First milestone · {number(goal)}
               </text>
             </>
           )}

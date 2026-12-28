@@ -1,37 +1,37 @@
 {
- "asOf": "2026-12-26",
+ "asOf": "2026-12-28",
  "goal": 1000,
- "places": 733,
- "shown": 579,
- "countries": 164,
+ "places": 892,
+ "shown": 753,
+ "countries": 167,
  "continents": 7,
- "photos": 16837,
- "renders": 25184,
+ "photos": 20123,
+ "renders": 30320,
  "kinds": [
   {
    "id": "castles",
    "name": "Castles, forts and palaces",
-   "n": 106
+   "n": 126
   },
   {
    "id": "nature",
    "name": "Nature",
-   "n": 60
+   "n": 96
   },
   {
    "id": "ancient",
    "name": "Ancient sites and ruins",
-   "n": 96
+   "n": 113
   },
   {
    "id": "sacred",
    "name": "Temples, churches and mosques",
-   "n": 201
+   "n": 263
   },
   {
    "id": "bridges",
    "name": "Bridges, stations and harbours",
-   "n": 61
+   "n": 65
   },
   {
    "id": "monuments",
@@ -41,154 +41,154 @@
   {
    "id": "public",
    "name": "Halls, museums and theatres",
-   "n": 89
+   "n": 104
   },
   {
    "id": "daily",
    "name": "Streets, homes and industry",
-   "n": 61
+   "n": 66
   }
  ],
  "regions": [
   {
    "id": "africa",
    "name": "Africa",
-   "n": 81
+   "n": 102
   },
   {
    "id": "asia",
    "name": "Asia",
-   "n": 242
+   "n": 289
   },
   {
    "id": "europe",
    "name": "Europe",
-   "n": 250
+   "n": 308
   },
   {
    "id": "north-and-central-america",
    "name": "North and Central America",
-   "n": 82
+   "n": 98
   },
   {
    "id": "south-america",
    "name": "South America",
-   "n": 53
+   "n": 63
   },
   {
    "id": "oceania-and-antarctica",
    "name": "Oceania and Antarctica",
-   "n": 25
+   "n": 32
   }
  ],
  "topCountries": [
   {
    "name": "United States",
-   "n": 29
-  },
-  {
-   "name": "India",
-   "n": 26
+   "n": 35
   },
   {
    "name": "United Kingdom",
-   "n": 23
+   "n": 32
+  },
+  {
+   "name": "India",
+   "n": 31
   },
   {
    "name": "Italy",
-   "n": 22
-  },
-  {
-   "name": "Japan",
-   "n": 20
-  },
-  {
-   "name": "France",
-   "n": 20
+   "n": 30
   },
   {
    "name": "Mexico",
-   "n": 17
+   "n": 23
+  },
+  {
+   "name": "France",
+   "n": 23
+  },
+  {
+   "name": "Japan",
+   "n": 21
   },
   {
    "name": "Iran",
-   "n": 15
+   "n": 20
+  },
+  {
+   "name": "China",
+   "n": 20
+  },
+  {
+   "name": "Portugal",
+   "n": 16
+  },
+  {
+   "name": "Egypt",
+   "n": 16
   },
   {
    "name": "Spain",
    "n": 15
   },
   {
-   "name": "China",
-   "n": 15
-  },
-  {
    "name": "Brazil",
-   "n": 13
+   "n": 14
   },
   {
-   "name": "Egypt",
-   "n": 12
-  },
-  {
-   "name": "Portugal",
-   "n": 11
-  },
-  {
-   "name": "Germany",
-   "n": 11
+   "name": "Türkiye",
+   "n": 14
   },
   {
    "name": "Australia",
-   "n": 10
+   "n": 13
   }
  ],
  "settings": [
   {
    "name": "Outdoors",
-   "n": 493
+   "n": 595
   },
   {
    "name": "Indoors and outdoors",
-   "n": 145
+   "n": 162
   },
   {
    "name": "Indoors",
-   "n": 95
+   "n": 135
   }
  ],
  "challenges": [
   {
    "name": "Repetition",
-   "n": 527
+   "n": 581
   },
   {
    "name": "Occlusion",
-   "n": 367
+   "n": 427
   },
   {
    "name": "Fine detail",
-   "n": 274
+   "n": 336
   },
   {
    "name": "Reflections",
-   "n": 176
+   "n": 191
   },
   {
    "name": "Vegetation",
-   "n": 158
+   "n": 175
   },
   {
    "name": "Symmetry",
-   "n": 137
+   "n": 176
   },
   {
    "name": "Large depth range",
-   "n": 111
+   "n": 134
   },
   {
    "name": "Water",
-   "n": 92
+   "n": 97
   },
   {
    "name": "Look-alikes",
@@ -196,11 +196,11 @@
   },
   {
    "name": "Thin structures",
-   "n": 76
+   "n": 85
   },
   {
    "name": "Glass",
-   "n": 48
+   "n": 75
   },
   {
    "name": "Low texture",
@@ -238,23 +238,31 @@
   },
   {
    "date": "2026-12-26",
-   "n": 733
+   "n": 765
+  },
+  {
+   "date": "2026-12-27",
+   "n": 835
+  },
+  {
+   "date": "2026-12-28",
+   "n": 892
   }
  ],
  "stages": [
   {
    "name": "Finished and checked",
-   "n": 301,
+   "n": 357,
    "about": "Compared with photographs; cameras, depth and labels tested"
   },
   {
    "name": "Finished, label checks to come",
-   "n": 289,
+   "n": 407,
    "about": "Compared with photographs; the tests of cameras, depth and labels are next"
   },
   {
    "name": "Being improved",
-   "n": 143,
+   "n": 128,
    "about": "Built, but not yet realistic enough or with a fault to repair; not shown here"
   }
  ],
