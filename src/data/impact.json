@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
@@ -7,7 +7,7 @@
   "totals": {
     "citations": 213,
     "hIndex": 6,
-    "stars": 1736,
+    "stars": 1738,
     "papers": 9
   },
   "milestones": [
@@ -215,8 +215,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 529,
-      "reportedStars": 529,
+      "stars": 531,
+      "reportedStars": 531,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -227,7 +227,7 @@
         "2026-09": 56,
         "2026-10": 29,
         "2026-11": 38,
-        "2026-12": 17
+        "2026-12": 19
       }
     },
     {
