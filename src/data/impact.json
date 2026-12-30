@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 213,
+    "citations": 218,
     "hIndex": 6,
-    "stars": 1738,
+    "stars": 1742,
     "papers": 9
   },
   "milestones": [
@@ -44,11 +44,11 @@
       "arxiv": "2604.04931",
       "title": "LoMa: Local Feature Matching Revisited",
       "published": "2026-04",
-      "citations": 39,
-      "reportedCitations": 39,
+      "citations": 40,
+      "reportedCitations": 40,
       "undated": 1,
       "monthly": {
-        "2026-12": 7,
+        "2026-12": 8,
         "2026-11": 12,
         "2026-10": 6,
         "2026-09": 3,
@@ -66,11 +66,11 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 129,
-      "reportedCitations": 129,
+      "citations": 130,
+      "reportedCitations": 130,
       "undated": 0,
       "monthly": {
-        "2026-12": 33,
+        "2026-12": 34,
         "2026-11": 25,
         "2026-10": 16,
         "2026-09": 10,
@@ -109,10 +109,12 @@
       "arxiv": "2609.39227",
       "title": "Poincar3: Multi-View Self-Distillation for 3D Representation Learning",
       "published": "2026-09",
-      "citations": 0,
-      "reportedCitations": 0,
+      "citations": 1,
+      "reportedCitations": 1,
       "undated": 0,
-      "monthly": {}
+      "monthly": {
+        "2026-12": 1
+      }
     },
     {
       "key": "octic",
@@ -121,10 +123,11 @@
       "arxiv": "2505.15441",
       "title": "Quick ViTs: Speeding up Vision Transformers Through Equivariance",
       "published": "2025-05",
-      "citations": 5,
-      "reportedCitations": 5,
+      "citations": 6,
+      "reportedCitations": 6,
       "undated": 1,
       "monthly": {
+        "2026-12": 1,
         "2026-11": 1,
         "2026-08": 1,
         "2026-06": 1,
@@ -199,11 +202,11 @@
       "arxiv": "2611.36151",
       "title": "VGGT-$\\mu$: Lightweight Relative Pose Regression at Scale",
       "published": "2026-11",
-      "citations": 2,
-      "reportedCitations": 2,
+      "citations": 3,
+      "reportedCitations": 3,
       "undated": 0,
       "monthly": {
-        "2026-12": 1,
+        "2026-12": 2,
         "2026-11": 1
       }
     }
@@ -215,8 +218,8 @@
       "repo": "davnords/LoMa",
       "url": "https://github.com/davnords/LoMa",
       "created": "2026-03",
-      "stars": 531,
-      "reportedStars": 531,
+      "stars": 532,
+      "reportedStars": 532,
       "monthly": {
         "2026-03": 1,
         "2026-04": 197,
@@ -227,7 +230,7 @@
         "2026-09": 56,
         "2026-10": 29,
         "2026-11": 38,
-        "2026-12": 19
+        "2026-12": 20
       }
     },
     {
@@ -236,8 +239,8 @@
       "repo": "Parskatt/RoMaV2",
       "url": "https://github.com/Parskatt/RoMaV2",
       "created": "2025-11",
-      "stars": 812,
-      "reportedStars": 812,
+      "stars": 813,
+      "reportedStars": 813,
       "monthly": {
         "2025-11": 308,
         "2025-12": 62,
@@ -252,7 +255,7 @@
         "2026-09": 43,
         "2026-10": 30,
         "2026-11": 31,
-        "2026-12": 23
+        "2026-12": 24
       }
     },
     {
@@ -350,11 +353,11 @@
       "repo": "davnords/VGGT-Mu",
       "url": "https://github.com/davnords/VGGT-Mu",
       "created": "2026-11",
-      "stars": 97,
-      "reportedStars": 97,
+      "stars": 99,
+      "reportedStars": 99,
       "monthly": {
         "2026-11": 12,
-        "2026-12": 85
+        "2026-12": 87
       }
     }
   ]
