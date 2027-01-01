@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-31",
+  "generatedAt": "2027-01-01",
   "sources": {
     "citations": "Semantic Scholar Academic Graph API",
     "stars": "GitHub REST API"
   },
   "totals": {
-    "citations": 218,
+    "citations": 220,
     "hIndex": 6,
     "stars": 1743,
     "papers": 9
@@ -44,9 +44,9 @@
       "arxiv": "2604.04931",
       "title": "LoMa: Local Feature Matching Revisited",
       "published": "2026-04",
-      "citations": 40,
-      "reportedCitations": 40,
-      "undated": 1,
+      "citations": 41,
+      "reportedCitations": 41,
+      "undated": 2,
       "monthly": {
         "2026-12": 8,
         "2026-11": 12,
@@ -56,7 +56,7 @@
         "2026-07": 2,
         "2026-06": 2,
         "2026-05": 1,
-        "2026-04": 5
+        "2026-04": 6
       }
     },
     {
@@ -66,10 +66,11 @@
       "arxiv": "2511.15706",
       "title": "RoMa v2: Harder Better Faster Denser Feature Matching",
       "published": "2025-11",
-      "citations": 130,
-      "reportedCitations": 130,
+      "citations": 131,
+      "reportedCitations": 131,
       "undated": 0,
       "monthly": {
+        "2027-01": 1,
         "2026-12": 34,
         "2026-11": 25,
         "2026-10": 16,
